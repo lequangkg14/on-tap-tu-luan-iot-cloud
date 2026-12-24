@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1B4F72">
+  <title>Ôn Tập Tự Luận – TEL1482 &amp; Điện Toán Đám Mây</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">📚</div>
+          <div class="brand-text">
+            <h1>Ôn Tập Tự Luận</h1>
+            <p class="brand-sub" id="subjectSubtitle">TEL1482 · 75 phút · 16 câu</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="progress-chip" title="Tiến độ đã thuộc của môn hiện tại">
+            <div class="progress-bar-mini">
+              <div class="progress-fill-mini" id="progressFill"></div>
+            </div>
+            <span id="progressText">0%</span>
+          </div>
+          <button type="button" class="icon-btn" id="themeToggle" aria-label="Đổi giao diện sáng/tối" title="Sáng / Tối">
+            <span id="themeIcon">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Segmented Subject Switcher -->
+      <div class="subject-switcher" role="tablist" aria-label="Chọn môn học">
+        <button type="button" class="subject-btn active" data-subject="tel1482" role="tab" aria-selected="true">
+          <span class="subj-short">TEL1482</span>
+          <span class="subj-full"> – IoT Vô tuyến</span>
+        </button>
+        <button type="button" class="subject-btn" data-subject="cloud" role="tab" aria-selected="false">
+          <span class="subj-short">Điện toán đám mây</span>
+          <span class="subj-full"> (13 câu)</span>
+        </button>
+      </div>
+
+      <!-- Desktop Mode Tabs -->
+      <nav class="desktop-nav" aria-label="Chế độ học">
+        <button type="button" class="nav-tab active" data-mode="study">📖 Ôn tập &amp; Che từ</button>
+        <button type="button" class="nav-tab" data-mode="flashcards">🗂️ Thẻ ghi nhớ</button>
+        <button type="button" class="nav-tab" data-mode="practice">✍️ Luyện tự luận</button>
+        <button type="button" class="nav-tab" data-mode="exam">⏱️ Thi thử đề đóng</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <!-- MODE 1: STUDY & BLUR-RECALL -->
+    <section id="mode-study" class="mode-section active" aria-label="Chế độ ôn tập">
+      <div class="toolbar-card">
+        <div class="search-row">
+          <input type="search" id="searchInput" class="search-input" placeholder="Tìm nhanh câu hỏi, công thức, từ khóa..." autocomplete="off">
+          <button type="button" class="btn btn-blur" id="blurToggleBtn" aria-pressed="false">
+            <span class="btn-icon">🙈</span>
+            <span id="blurToggleLabel">Che từ khóa</span>
+          </button>
+        </div>
+
+        <div class="filter-row">
+          <div class="pill-group" id="groupFilter" aria-label="Lọc theo nhóm câu"></div>
+          <div class="status-filter-row">
+            <select id="statusFilter" class="select-input" aria-label="Lọc theo trạng thái học">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="unseen">Chưa thuộc</option>
+              <option value="review">Cần ôn lại</option>
+              <option value="mastered">Đã thuộc</option>
+            </select>
+            <button type="button" class="btn btn-ghost" id="expandAllBtn">Thu gọn tất cả</button>
+          </div>
+        </div>
+
+        <div class="blur-hint" id="blurHint" hidden>
+          💡 Đang bật chế độ <strong>Che từ khóa &amp; số liệu</strong>. Chạm trực tiếp vào từng chỗ mờ để hiện/ẩn đáp án tự kiểm tra!
+        </div>
+      </div>
+
+      <div class="study-list" id="studyList"></div>
+      <div class="empty-state" id="studyEmpty" hidden>
+        <p>Không tìm thấy câu hỏi phù hợp với bộ lọc hiện tại.</p>
+        <button type="button" class="btn btn-primary" id="resetFilterBtn">Xóa bộ lọc</button>
+      </div>
+    </section>
+
+    <!-- MODE 2: FLASHCARDS -->
+    <section id="mode-flashcards" class="mode-section" aria-label="Chế độ thẻ ghi nhớ">
+      <div class="toolbar-card fc-toolbar">
+        <div class="fc-controls-left">
+          <label class="toggle-chip">
+            <input type="checkbox" id="fcOnlyPending">
+            <span>Chỉ ôn câu chưa thuộc</span>
+          </label>
+          <button type="button" class="btn btn-ghost" id="fcShuffleBtn">🔀 Xáo trộn</button>
+        </div>
+        <div class="fc-counter" id="fcCounter">1 / 16</div>
+      </div>
+
+      <div class="fc-stage">
+        <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Chạm để lật thẻ">
+          <div class="fc-face fc-front" id="fcFront"></div>
+          <div class="fc-face fc-back" id="fcBack" hidden></div>
+        </div>
+        <p class="fc-tip">Chạm vào thẻ để lật · Vuốt trái/phải để chuyển câu (hoặc phím Space / ← →)</p>
+      </div>
+
+      <div class="fc-nav-row">
+        <button type="button" class="btn btn-ghost fc-nav-btn" id="fcPrevBtn">← Trước</button>
+        <button type="button" class="btn btn-primary fc-flip-btn" id="fcFlipBtn">🔄 Lật thẻ</button>
+        <button type="button" class="btn btn-ghost fc-nav-btn" id="fcNextBtn">Sau →</button>
+      </div>
+
+      <div class="fc-rate-row">
+        <button type="button" class="rate-btn rate-unseen" data-rate="unseen">✗ Chưa thuộc</button>
+        <button type="button" class="rate-btn rate-review" data-rate="review">↻ Cần ôn lại</button>
+        <button type="button" class="rate-btn rate-mastered" data-rate="mastered">✓ Đã thuộc</button>
+      </div>
+    </section>
+
+    <!-- MODE 3: ESSAY PRACTICE -->
+    <section id="mode-practice" class="mode-section" aria-label="Chế độ luyện viết tự luận">
+      <div class="toolbar-card practice-toolbar">
+        <select id="practiceSelect" class="select-input practice-select" aria-label="Chọn câu luyện viết"></select>
+        <button type="button" class="btn btn-primary" id="practiceRandomBtn">🎲 Ngẫu nhiên</button>
+      </div>
+
+      <div class="practice-card">
+        <div class="practice-q-head" id="practiceHead"></div>
+        <label for="practiceDraft" class="draft-label">Gõ dàn ý / ý chính bạn nhớ (không nhìn tài liệu):</label>
+        <textarea id="practiceDraft" class="draft-textarea" rows="6" placeholder="Ví dụ:&#10;1. Khái niệm...&#10;2. Công thức...&#10;3. Ưu / nhược điểm..."></textarea>
+
+        <div class="practice-actions">
+          <button type="button" class="btn btn-primary" id="practiceRevealBtn">👁️ Hiện đáp án &amp; Chấm ý</button>
+          <button type="button" class="btn btn-ghost" id="practiceClearBtn">Xóa nháp</button>
+        </div>
+
+        <div class="practice-result" id="practiceResult" hidden>
+          <div class="rubric-box" id="practiceRubric"></div>
+          <div class="answer-detail" id="practiceAnswer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 4: MOCK EXAM -->
+    <section id="mode-exam" class="mode-section" aria-label="Chế độ thi thử đề đóng">
+      <div class="toolbar-card exam-toolbar">
+        <div class="exam-timer-wrap">
+          <span class="timer-display" id="examTimer">75:00</span>
+          <div class="timer-btns">
+            <button type="button" class="btn btn-primary btn-sm" id="examStartBtn">Bắt đầu</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="examResetTimerBtn">Đặt lại</button>
+          </div>
+        </div>
+        <div class="exam-actions-top">
+          <button type="button" class="btn btn-ghost" id="examNewBtn">🎲 Bốc đề mới</button>
+          <button type="button" class="btn btn-accent" id="examSubmitBtn">📝 Nộp bài &amp; Tự chấm</button>
+        </div>
+      </div>
+
+      <div class="exam-meta" id="examMeta"></div>
+      <div class="exam-score-banner" id="examScoreBanner" hidden></div>
+      <div class="exam-questions" id="examQuestions"></div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Điều hướng chính trên điện thoại">
+    <button type="button" class="bottom-tab active" data-mode="study">
+      <span class="bt-icon">📖</span>
+      <span class="bt-label">Ôn tập</span>
+    </button>
+    <button type="button" class="bottom-tab" data-mode="flashcards">
+      <span class="bt-icon">🗂️</span>
+      <span class="bt-label">Thẻ nhớ</span>
+    </button>
+    <button type="button" class="bottom-tab" data-mode="practice">
+      <span class="bt-icon">✍️</span>
+      <span class="bt-label">Tự luận</span>
+    </button>
+    <button type="button" class="bottom-tab" data-mode="exam">
+      <span class="bt-icon">⏱️</span>
+      <span class="bt-label">Thi thử</span>
+    </button>
+  </nav>
+
+  <!-- Image Lightbox Modal -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh biểu đồ phóng to">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Đóng ảnh">✕</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="Biểu đồ phóng to">
+      <p id="lightboxCap" class="lightbox-cap"></p>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
