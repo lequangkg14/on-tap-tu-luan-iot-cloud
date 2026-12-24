@@ -439,7 +439,7 @@
 
   function closeLightbox() {
     $("lightbox").hidden = true;
-    $("lightboxImg").src = "";
+    $("lightboxImg").removeAttribute("src");
   }
 
   // ============ EVENT BINDINGS ============

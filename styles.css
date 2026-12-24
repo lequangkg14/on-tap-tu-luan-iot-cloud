@@ -109,6 +109,11 @@ button, input, select, textarea {
   flex-shrink: 0;
 }
 
+.brand-text {
+  min-width: 0;
+  overflow: hidden;
+}
+
 .brand-text h1 {
   margin: 0;
   font-size: 16.5px;
@@ -1152,10 +1157,14 @@ body.blur-mode .study-table td.revealed {
 }
 
 /* Mobile refinements */
-@media (max-width: 420px) {
+@media (max-width: 600px) {
   .subj-full { display: none; }
+  .progress-bar-mini { width: 32px; }
+  .progress-chip { padding: 5px 8px; font-size: 12px; }
+}
+
+@media (max-width: 420px) {
   .brand-text h1 { font-size: 15.5px; }
-  .progress-bar-mini { width: 34px; }
   .search-row { flex-direction: column; }
   .btn-blur { width: 100%; }
 }
