@@ -5,7 +5,8 @@
     subject: "tel1482",
     mode: "study",
     status: {}, // { [questionId]: "unseen" | "review" | "mastered" }
-    blurMode: false
+    blurMode: false,
+    playbackRate: 1
   };
 
   let state = loadState();
@@ -18,6 +19,14 @@
   let fcDeck = [];
   let fcIndex = 0;
   let fcFlipped = false;
+
+  // Podcast state
+  const audioEl = document.getElementById("podcastAudio");
+  let podSubject = state.subject;
+  let podIndex = -1;
+  let podAutoNext = true;
+  let podSeeking = false;
+  const SPEEDS = [0.85, 1, 1.15, 1.25, 1.5];
 
   // Exam state
   let examPaper = [];
@@ -136,8 +145,10 @@
       btn.classList.toggle("active", btn.dataset.mode === mode);
     });
     if (mode === "flashcards") buildFlashcardDeck(false);
+    if (mode === "podcast") renderPodcastPlaylist();
     if (mode === "practice") populatePracticeSelect();
     if (mode === "exam" && examPaper.length === 0) generateExamPaper();
+    updateMiniPlayerVisibility();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -160,6 +171,7 @@
     renderGroupPills();
     renderStudyList();
     buildFlashcardDeck(false);
+    renderPodcastPlaylist();
     populatePracticeSelect();
     generateExamPaper();
   }
@@ -214,6 +226,7 @@
           </button>
           <div class="q-body">
             <div class="q-prompt"><strong>Đề hỏi:</strong> ${escapeHtml(q.question)}</div>
+            <button type="button" class="q-audio-btn ${isTrackPlaying(q.id) ? "playing" : ""}" data-audio-qid="${q.id}">${isTrackPlaying(q.id) ? "⏸ Đang đọc câu này" : "🔊 Nghe câu này"}</button>
             <div class="q-content">${renderBlocksHtml(q.blocks)}</div>
             <div class="q-footer">
               <button type="button" class="rate-btn rate-unseen ${st === "unseen" ? "active" : ""}" data-qid="${q.id}" data-rate="unseen">✗ Chưa thuộc</button>
@@ -287,6 +300,163 @@
     document.querySelectorAll(".fc-rate-row .rate-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.rate === st);
     });
+    updateAudioButtons();
+  }
+
+  // ============ MODE 5: PODCAST & AUDIO ============
+  function getPodList(subjId = state.subject) {
+    return (window.PODCAST_DATA && window.PODCAST_DATA[subjId]) ? window.PODCAST_DATA[subjId] : [];
+  }
+
+  function getActiveTrack() {
+    const list = getPodList(podSubject);
+    return (podIndex >= 0 && podIndex < list.length) ? list[podIndex] : null;
+  }
+
+  function isTrackPlaying(qid) {
+    const t = getActiveTrack();
+    return Boolean(t && t.id === qid && !audioEl.paused);
+  }
+
+  function formatTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return "00:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function applyPlaybackRate(rate) {
+    state.playbackRate = rate;
+    audioEl.playbackRate = rate;
+    saveState();
+    document.querySelectorAll(".speed-btn").forEach((b) => {
+      b.classList.toggle("active", Number(b.dataset.speed) === rate);
+    });
+    $("miniSpeedBtn").textContent = `${rate}x`;
+  }
+
+  function updateMediaSession(track) {
+    if (!("mediaSession" in navigator) || !track) return;
+    try {
+      const subj = window.STUDY_DATA[podSubject];
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: `${track.code} – ${track.title}`,
+        artist: subj ? subj.name : "Ôn Tập Tự Luận",
+        album: "Podcast Ôn Thi Tự Luận"
+      });
+      navigator.mediaSession.setActionHandler("play", () => audioEl.play());
+      navigator.mediaSession.setActionHandler("pause", () => audioEl.pause());
+      navigator.mediaSession.setActionHandler("previoustrack", () => playAdjacentTrack(-1));
+      navigator.mediaSession.setActionHandler("nexttrack", () => playAdjacentTrack(1));
+    } catch { /* ignore */ }
+  }
+
+  function playTrack(subjId, index, autoNext = true) {
+    const list = getPodList(subjId);
+    if (!list[index]) return;
+    podSubject = subjId;
+    podIndex = index;
+    podAutoNext = autoNext;
+    const track = list[index];
+
+    if (audioEl.getAttribute("src") !== track.audio) {
+      audioEl.setAttribute("src", track.audio);
+      audioEl.load();
+    }
+    audioEl.playbackRate = state.playbackRate || 1;
+    audioEl.play().catch(() => {});
+    updateMediaSession(track);
+    renderPodcastPlayerUI();
+    renderPodcastPlaylist();
+    updateAudioButtons();
+    updateMiniPlayerVisibility();
+  }
+
+  function playByQuestionId(qid) {
+    const subjId = state.subject;
+    const list = getPodList(subjId);
+    const idx = list.findIndex((t) => t.id === qid);
+    if (idx === -1) return;
+    const active = getActiveTrack();
+    if (active && active.id === qid && podSubject === subjId) {
+      if (audioEl.paused) {
+        audioEl.play().catch(() => {});
+      } else {
+        audioEl.pause();
+      }
+      return;
+    }
+    playTrack(subjId, idx, false);
+  }
+
+  function playAdjacentTrack(delta) {
+    const list = getPodList(podSubject);
+    if (list.length === 0) return;
+    let next = podIndex + delta;
+    if (next < 0) next = list.length - 1;
+    if (next >= list.length) next = 0;
+    playTrack(podSubject, next, true);
+  }
+
+  function renderPodcastPlayerUI() {
+    const track = getActiveTrack();
+    const subj = window.STUDY_DATA[state.subject];
+    $("podSubjectBadge").textContent = track
+      ? `${window.STUDY_DATA[podSubject].shortName} · ${track.code}`
+      : subj.shortName;
+
+    if (track) {
+      $("podTrackTitle").textContent = `${track.code}. ${track.title}`;
+      $("podTrackSub").textContent = podAutoNext ? "Đang bật tự động chuyển câu tiếp theo" : "Đang phát lẻ câu này";
+      $("podTranscriptText").textContent = track.transcript;
+      $("miniTitle").textContent = `${track.code} – ${track.title}`;
+      $("miniSub").textContent = window.STUDY_DATA[podSubject].shortName + (audioEl.paused ? " · Tạm dừng" : " · Đang đọc");
+    } else {
+      $("podTrackTitle").textContent = "Chọn một câu hoặc nhấn Nghe trọn bộ";
+      $("podTrackSub").textContent = "Tự động đọc nối tiếp toàn bộ câu hỏi của môn đang chọn.";
+      $("podTranscriptText").textContent = "Lời thoại sẽ hiển thị ở đây khi bạn chọn câu nghe.";
+    }
+    const playIcon = audioEl.paused ? "▶" : "⏸";
+    $("podPlayBtn").textContent = playIcon;
+    $("miniPlayBtn").textContent = playIcon;
+  }
+
+  function renderPodcastPlaylist() {
+    const list = getPodList(state.subject);
+    $("podPlaylistCount").textContent = list.length;
+    $("podPlaylist").innerHTML = list.map((t, idx) => {
+      const isActive = podSubject === state.subject && podIndex === idx;
+      const icon = isActive ? (audioEl.paused ? "⏸" : "🔊") : "▶";
+      return `
+        <button type="button" class="playlist-item ${isActive ? "active" : ""}" data-pod-idx="${idx}">
+          <span class="pl-left">
+            <span class="pl-code">${escapeHtml(t.code)}</span>
+            <span class="pl-title">${escapeHtml(t.title)}</span>
+          </span>
+          <span class="pl-icon">${icon}</span>
+        </button>`;
+    }).join("");
+    renderPodcastPlayerUI();
+  }
+
+  function updateAudioButtons() {
+    document.querySelectorAll(".q-audio-btn").forEach((btn) => {
+      const playing = isTrackPlaying(btn.dataset.audioQid);
+      btn.classList.toggle("playing", playing);
+      btn.textContent = playing ? "⏸ Đang đọc câu này" : "🔊 Nghe câu này";
+    });
+    const fcBtn = $("fcAudioBtn");
+    if (fcBtn) {
+      const curFc = fcDeck[fcIndex];
+      const playing = curFc ? isTrackPlaying(curFc.id) : false;
+      fcBtn.classList.toggle("playing", playing);
+      fcBtn.textContent = playing ? "⏸ Đang đọc câu này" : "🔊 Nghe câu này";
+    }
+  }
+
+  function updateMiniPlayerVisibility() {
+    const track = getActiveTrack();
+    $("miniPlayer").hidden = !track || state.mode === "podcast";
   }
 
   // ============ MODE 3: ESSAY PRACTICE ============
@@ -509,6 +679,12 @@
           return;
         }
       }
+      // Audio button on card
+      const audioBtn = e.target.closest(".q-audio-btn");
+      if (audioBtn) {
+        playByQuestionId(audioBtn.dataset.audioQid);
+        return;
+      }
       // Collapse / expand card
       const header = e.target.closest(".q-header");
       if (header) {
@@ -608,6 +784,108 @@
       }
     });
 
+    $("fcAudioBtn").addEventListener("click", () => {
+      if (fcDeck.length === 0) return;
+      playByQuestionId(fcDeck[fcIndex].id);
+    });
+
+    // Podcast audio events
+    audioEl.addEventListener("play", () => {
+      renderPodcastPlayerUI();
+      renderPodcastPlaylist();
+      updateAudioButtons();
+    });
+    audioEl.addEventListener("pause", () => {
+      renderPodcastPlayerUI();
+      renderPodcastPlaylist();
+      updateAudioButtons();
+    });
+    audioEl.addEventListener("timeupdate", () => {
+      if (podSeeking || !Number.isFinite(audioEl.duration) || audioEl.duration <= 0) return;
+      $("podSeek").value = (audioEl.currentTime / audioEl.duration) * 100;
+      $("podCurrentTime").textContent = formatTime(audioEl.currentTime);
+      $("podDuration").textContent = formatTime(audioEl.duration);
+    });
+    audioEl.addEventListener("loadedmetadata", () => {
+      $("podDuration").textContent = formatTime(audioEl.duration);
+    });
+    audioEl.addEventListener("ended", () => {
+      if (podAutoNext) {
+        const list = getPodList(podSubject);
+        if (podIndex + 1 < list.length) {
+          playTrack(podSubject, podIndex + 1, true);
+          return;
+        }
+      }
+      renderPodcastPlayerUI();
+      renderPodcastPlaylist();
+      updateAudioButtons();
+    });
+
+    $("podSeek").addEventListener("input", () => {
+      podSeeking = true;
+      if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+        const target = (Number($("podSeek").value) / 100) * audioEl.duration;
+        $("podCurrentTime").textContent = formatTime(target);
+      }
+    });
+    $("podSeek").addEventListener("change", () => {
+      if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+        audioEl.currentTime = (Number($("podSeek").value) / 100) * audioEl.duration;
+      }
+      podSeeking = false;
+    });
+    $("podPlayBtn").addEventListener("click", () => {
+      if (!getActiveTrack()) {
+        playTrack(state.subject, 0, true);
+      } else if (audioEl.paused) {
+        audioEl.play().catch(() => {});
+      } else {
+        audioEl.pause();
+      }
+    });
+    $("podPlayAllBtn").addEventListener("click", () => playTrack(state.subject, 0, true));
+    $("podPrevBtn").addEventListener("click", () => playAdjacentTrack(-1));
+    $("podNextBtn").addEventListener("click", () => playAdjacentTrack(1));
+    $("podBack10Btn").addEventListener("click", () => {
+      audioEl.currentTime = Math.max(0, audioEl.currentTime - 10);
+    });
+    $("podFwd10Btn").addEventListener("click", () => {
+      if (Number.isFinite(audioEl.duration)) {
+        audioEl.currentTime = Math.min(audioEl.duration, audioEl.currentTime + 10);
+      }
+    });
+    document.querySelectorAll(".speed-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyPlaybackRate(Number(btn.dataset.speed)));
+    });
+    $("podPlaylist").addEventListener("click", (e) => {
+      const item = e.target.closest(".playlist-item");
+      if (!item) return;
+      playTrack(state.subject, Number(item.dataset.podIdx), true);
+    });
+
+    // Mini player
+    $("miniOpenPodcast").addEventListener("click", () => switchMode("podcast"));
+    $("miniPlayBtn").addEventListener("click", () => {
+      if (audioEl.paused) audioEl.play().catch(() => {});
+      else audioEl.pause();
+    });
+    $("miniNextBtn").addEventListener("click", () => playAdjacentTrack(1));
+    $("miniSpeedBtn").addEventListener("click", () => {
+      const curIdx = SPEEDS.indexOf(Number(state.playbackRate));
+      const nextRate = SPEEDS[(curIdx + 1) % SPEEDS.length];
+      applyPlaybackRate(nextRate);
+    });
+    $("miniCloseBtn").addEventListener("click", () => {
+      audioEl.pause();
+      audioEl.removeAttribute("src");
+      podIndex = -1;
+      renderPodcastPlayerUI();
+      renderPodcastPlaylist();
+      updateAudioButtons();
+      updateMiniPlayerVisibility();
+    });
+
     // Essay practice
     $("practiceSelect").addEventListener("change", renderPracticeQuestion);
     $("practiceRandomBtn").addEventListener("click", () => {
@@ -663,6 +941,7 @@
   // Init
   applyTheme();
   applyBlurMode();
+  applyPlaybackRate(Number(state.playbackRate) || 1);
   document.querySelectorAll(".subject-btn").forEach((btn) => {
     const active = btn.dataset.subject === state.subject;
     btn.classList.toggle("active", active);
@@ -671,6 +950,7 @@
   updateProgress();
   renderGroupPills();
   renderStudyList();
+  renderPodcastPlaylist();
   populatePracticeSelect();
   generateExamPaper();
   bindEvents();
