@@ -128,20 +128,17 @@
         <button type="button" class="rate-btn rate-review" data-rate="review">↻ Cần ôn lại</button>
         <button type="button" class="rate-btn rate-mastered" data-rate="mastered">✓ Đã thuộc</button>
       </div>
-      <div class="fc-audio-row">
-        <button type="button" class="btn btn-audio" id="fcAudioBtn">🔊 Nghe câu này</button>
-      </div>
     </section>
 
-    <!-- MODE 5: PODCAST -->
+    <!-- MODE 5: PODCAST (FULL SUBJECT ONLY) -->
     <section id="mode-podcast" class="mode-section" aria-label="Chế độ nghe Podcast">
       <div class="podcast-player-card">
         <div class="podcast-hero">
           <div class="podcast-cover" aria-hidden="true">🎧</div>
           <div class="podcast-meta">
-            <span class="badge" id="podSubjectBadge">TEL1482</span>
-            <h2 id="podTrackTitle">Chọn một câu hoặc nhấn Nghe trọn bộ</h2>
-            <p id="podTrackSub">Tự động đọc nối tiếp toàn bộ câu hỏi của môn đang chọn.</p>
+            <span class="badge" id="podSubjectBadge">TEL1482 · FULL</span>
+            <h2 id="podTrackTitle">Podcast Trọn Bộ: TEL1482</h2>
+            <p id="podTrackSub">Đọc liên mạch toàn bộ câu hỏi của môn đang chọn.</p>
           </div>
         </div>
 
@@ -154,11 +151,9 @@
         </div>
 
         <div class="podcast-controls">
-          <button type="button" class="pod-ctrl-btn" id="podPrevBtn" aria-label="Câu trước" title="Câu trước">⏮</button>
-          <button type="button" class="pod-ctrl-btn" id="podBack10Btn" aria-label="Tua lùi 10 giây" title="-10 giây">⏪</button>
+          <button type="button" class="pod-ctrl-btn" id="podBack15Btn" aria-label="Tua lùi 15 giây" title="-15 giây">-15</button>
           <button type="button" class="pod-play-btn" id="podPlayBtn" aria-label="Phát hoặc tạm dừng">▶</button>
-          <button type="button" class="pod-ctrl-btn" id="podFwd10Btn" aria-label="Tua tới 10 giây" title="+10 giây">+10</button>
-          <button type="button" class="pod-ctrl-btn" id="podNextBtn" aria-label="Câu tiếp theo" title="Câu tiếp">⏭</button>
+          <button type="button" class="pod-ctrl-btn" id="podFwd15Btn" aria-label="Tua tới 15 giây" title="+15 giây">+15</button>
         </div>
 
         <div class="pod-voice-wrap">
@@ -172,7 +167,7 @@
         </div>
 
         <div class="podcast-options">
-          <button type="button" class="btn btn-primary" id="podPlayAllBtn">▶ Nghe trọn bộ môn này</button>
+          <span class="pod-speed-label">Tốc độ đọc:</span>
           <div class="pod-speed-group" role="group" aria-label="Tốc độ đọc">
             <button type="button" class="speed-btn" data-speed="0.85">0.85x</button>
             <button type="button" class="speed-btn active" data-speed="1">1x</button>
@@ -182,15 +177,10 @@
           </div>
         </div>
 
-        <details class="podcast-transcript-box" id="podTranscriptBox" open>
-          <summary>📝 Lời thoại câu đang đọc</summary>
-          <p id="podTranscriptText">Lời thoại sẽ hiển thị ở đây khi bạn chọn câu nghe.</p>
+        <details class="podcast-transcript-box" id="podTranscriptBox">
+          <summary>📝 Xem toàn bộ lời thoại môn này</summary>
+          <div id="podTranscriptText" class="pod-transcript-body"></div>
         </details>
-      </div>
-
-      <div class="podcast-playlist-card">
-        <h3 class="playlist-title">Danh sách phát (<span id="podPlaylistCount">0</span> câu)</h3>
-        <div class="playlist-list" id="podPlaylist"></div>
       </div>
     </section>
 
@@ -252,7 +242,6 @@
     <div class="mini-actions">
       <button type="button" class="mini-btn" id="miniSpeedBtn" title="Đổi tốc độ">1x</button>
       <button type="button" class="mini-btn mini-play" id="miniPlayBtn" aria-label="Phát hoặc tạm dừng">⏸</button>
-      <button type="button" class="mini-btn" id="miniNextBtn" aria-label="Câu tiếp">⏭</button>
       <button type="button" class="mini-btn" id="miniCloseBtn" aria-label="Đóng trình phát">✕</button>
     </div>
   </div>

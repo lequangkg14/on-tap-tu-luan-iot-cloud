@@ -473,25 +473,23 @@ window.STUDY_DATA = {
         code: "Câu 1",
         group: "CORE",
         points: null,
-        title: "Khái niệm và ưu điểm của Điện toán đám mây",
+        title: "Khái niệm điện toán đám mây và ưu điểm",
         question: "Giải thích khái niệm 'điện toán đám mây' và nêu những ưu điểm của việc sử dụng điện toán đám mây.",
         summaryPoints: [
-          "Khái niệm: cung cấp tài nguyên máy tính qua Internet theo nhu cầu, trả theo mức dùng (pay-as-you-go).",
-          "Chi phí thấp & Co giãn linh hoạt (Scalability).",
-          "Cập nhật & Tốc độ; Cộng tác mọi lúc mọi nơi.",
-          "Chịu lỗi & Độ tin cậy cao (SLA 99,9%+); Chuyên môn hóa bảo mật."
+          "Khái niệm: cung cấp tài nguyên tính toán, lưu trữ, nền tảng và phần mềm dưới dạng dịch vụ qua Internet theo nhu cầu.",
+          "Người dùng khai thác tài nguyên ảo hóa mà không cần vận hành hạ tầng phức tạp bên dưới.",
+          "Giảm tối đa chi phí đầu tư phần cứng và nhân lực quản trị; tốc độ nhanh, giá rẻ (hiệu suất cải thiện 10–20% so với PC).",
+          "Truy cập mọi lúc mọi nơi qua trình duyệt; mở rộng linh hoạt, tin cậy cao; dễ bảo trì nâng cấp; tối ưu chi phí theo ngày/tuần/tháng."
         ],
         blocks: [
-          { type: "p", html: "<strong>Khái niệm:</strong> Mô hình cung cấp các tài nguyên máy tính (máy chủ, lưu trữ, CSDL, mạng, phần mềm...) qua <span class='kw'>Internet theo nhu cầu</span>, trả tiền theo mức sử dụng thực tế (<span class='kw'>pay-as-you-go</span>)." },
+          { type: "p", html: "<strong>Khái niệm:</strong> Cung cấp tài nguyên <span class='kw'>tính toán, lưu trữ, nền tảng và phần mềm</span> dưới dạng dịch vụ qua <span class='kw'>Internet theo nhu cầu</span>. Người dùng khai thác tài nguyên ảo hóa mà không cần vận hành hạ tầng phức tạp bên dưới." },
           { type: "ul", items: [
-            "<strong>Chi phí thấp:</strong> Không cần mua phần cứng ban đầu; chỉ trả tài nguyên thực dùng.",
-            "<strong>Co giãn linh hoạt (Scalability):</strong> Tăng/giảm tài nguyên nhanh theo lưu lượng.",
-            "<strong>Cập nhật &amp; Tốc độ:</strong> Triển khai trong vài phút; nhà cung cấp tự bảo trì, vá lỗi.",
-            "<strong>Cộng tác mọi lúc, mọi nơi:</strong> Truy cập từ bất kỳ thiết bị nào có Internet.",
-            "<strong>Chịu lỗi &amp; Độ tin cậy cao:</strong> Sao lưu đa vùng, hoạt động liên tục (<span class='kw'>SLA 99,9%+</span>).",
-            "<strong>Chuyên môn hóa bảo mật:</strong> Đầu tư đội ngũ và công nghệ bảo mật chuyên sâu."
-          ]},
-          { type: "callout", kind: "tip", html: "<strong>Mẹo nhớ nhanh:</strong> <span class='kw'>6 chữ C</span> — Chi phí · Co giãn · Cập nhật · Cộng tác · Chịu lỗi · Chuyên môn hóa bảo mật." }
+            "<strong>Chi phí &amp; nhân lực:</strong> Giảm tối đa chi phí đầu tư phần cứng và nhân lực quản trị.",
+            "<strong>Tốc độ &amp; hiệu suất:</strong> Tốc độ xử lý nhanh, giá rẻ (hiệu suất cải thiện <span class='kw'>10–20% so với PC</span>).",
+            "<strong>Tiện lợi:</strong> Truy cập mọi lúc, mọi nơi qua <span class='kw'>trình duyệt</span>.",
+            "<strong>Linh hoạt &amp; tin cậy:</strong> Mở rộng linh hoạt, độ tin cậy cao, dễ bảo trì và nâng cấp.",
+            "<strong>Tối ưu chi phí:</strong> Trả theo mức sử dụng (<span class='kw'>ngày / tuần / tháng</span>)."
+          ]}
         ]
       },
       {
@@ -499,24 +497,25 @@ window.STUDY_DATA = {
         code: "Câu 2",
         group: "CORE",
         points: null,
-        title: "Kiến trúc cơ bản của hệ thống Điện toán đám mây",
+        title: "Kiến trúc cơ bản của hệ thống điện toán đám mây",
         question: "Mô tả kiến trúc cơ bản của một hệ thống điện toán đám mây và diễn giải vai trò của các thành phần chính.",
         summaryPoints: [
-          "Gồm 2 phần chính kết nối qua mạng Internet: Front-end và Back-end.",
-          "Front-end (người dùng): thiết bị đầu cuối, trình duyệt web, app client.",
-          "Back-end (nhà cung cấp): Application, Service (IaaS/PaaS/SaaS), Runtime & Storage, Infrastructure.",
-          "2 thành phần xuyên suốt: Management (giám sát, phân bổ, tính cước) & Security (xác thực, mã hóa, tường lửa)."
+          "Dựa trên nền tảng ảo hóa, gồm Client phía người dùng, Controller quản lý hạ tầng và 5 lớp tương tác chính.",
+          "Hạ tầng (Infrastructure & Storage): phần cứng như dịch vụ, chia sẻ & tái sử dụng theo yêu cầu.",
+          "Lưu trữ (Storage): tách dữ liệu khỏi xử lý để lưu trữ từ xa (Google BigTable, Amazon SimpleDB).",
+          "Cloud Runtime: môi trường phát triển, web hosting, khung ứng dụng.",
+          "Dịch vụ (Cloud Services): Simple Queue Service, Google Maps, thanh toán Amazon.",
+          "Ứng dụng (Application): phần mềm hoàn chỉnh, không cần cài đặt hay bảo trì cục bộ."
         ],
         blocks: [
-          { type: "figure", src: "assets/cloud_q2_architecture.png", caption: "Hình 1. Sơ đồ kiến trúc cơ bản của hệ thống Điện toán đám mây (Front-end và Back-end)." },
+          { type: "p", html: "Hệ thống dựa trên nền tảng <span class='kw'>ảo hóa</span>, gồm các lớp tương tác chính (cùng <span class='kw'>Client</span> phía người dùng và <span class='kw'>Controller</span> quản lý hạ tầng):" },
+          { type: "figure", src: "assets/cloud_q2_architecture.png", caption: "Hình 1. Kiến trúc cơ bản của hệ thống Điện toán đám mây trên nền tảng ảo hóa (5 lớp tương tác)." },
           { type: "ul", items: [
-            "<strong>Front-end (Phía người dùng):</strong> Thiết bị đầu cuối, trình duyệt web, ứng dụng client → giao diện tương tác.",
-            "<strong>Application (Ứng dụng):</strong> Phần mềm hoặc API cung cấp tính năng cho người dùng.",
-            "<strong>Service (Dịch vụ):</strong> Các mô hình <span class='kw'>IaaS, PaaS, SaaS</span> xử lý theo yêu cầu.",
-            "<strong>Runtime &amp; Storage:</strong> Môi trường thực thi mã nguồn và lưu trữ dữ liệu quy mô lớn.",
-            "<strong>Infrastructure (Hạ tầng):</strong> Máy chủ vật lý, mạng và lớp ảo hóa (<span class='kw'>Hypervisor</span>).",
-            "<strong>Management (Quản lý):</strong> Giám sát hiệu năng, phân bổ tài nguyên, tính cước (billing).",
-            "<strong>Security (Bảo mật):</strong> Xác thực, phân quyền, mã hóa dữ liệu và tường lửa ở mọi lớp."
+            "<strong>Hạ tầng (Infrastructure &amp; Storage):</strong> Phần cứng cung cấp như dịch vụ, chia sẻ và tái sử dụng theo yêu cầu, giúp giảm chi phí vận hành.",
+            "<strong>Lưu trữ (Storage):</strong> Tách dữ liệu khỏi quá trình xử lý để lưu trữ từ xa (như <span class='kw'>Google BigTable, Amazon SimpleDB</span>).",
+            "<strong>Cloud Runtime:</strong> Môi trường phát triển ứng dụng và quản lý yêu cầu phần cứng/phần mềm (web hosting, khung ứng dụng).",
+            "<strong>Dịch vụ (Cloud Services):</strong> Các thành phần độc lập kết hợp thực thi ứng dụng trên mạng (<span class='kw'>Simple Queue Service, Google Maps, thanh toán Amazon</span>).",
+            "<strong>Ứng dụng (Application):</strong> Phần mềm hoàn chỉnh phục vụ người dùng cuối, không cần cài đặt hay bảo trì cục bộ."
           ]}
         ]
       },
@@ -528,22 +527,21 @@ window.STUDY_DATA = {
         title: "So sánh Public Cloud và Private Cloud",
         question: "So sánh điện toán đám mây công cộng và riêng tư. Đưa ra ứng dụng phù hợp cho mỗi loại.",
         summaryPoints: [
-          "Sở hữu: bên thứ 3 (AWS/Azure/GCP) vs. một tổ chức duy nhất.",
-          "Hạ tầng: multi-tenant (dùng chung) vs. single-tenant (cách ly riêng).",
-          "Chi phí: OpEx (thấp, theo mức dùng) vs. CapEx (cao, tự đầu tư).",
-          "Ứng dụng: web/app/startup/dev-test vs. ngân hàng/y tế/chính phủ/dữ liệu mật."
+          "Đặc điểm: Public do NCC bên ngoài duy trì rộng rãi qua Internet; Private xây dựng riêng trên nền ảo hóa nội bộ.",
+          "Ưu điểm: Public giảm chi phí, không cần mua thiết bị; Private kiểm soát tối đa dữ liệu, bảo mật, chất lượng dịch vụ.",
+          "Nhược điểm: Public lo ngại an ninh, hiệu suất, lệ thuộc API; Private dễ gây xáo trộn cơ cấu CNTT truyền thống.",
+          "Ứng dụng: Public cho ứng dụng tạm thời/kiểm thử; Private cho ứng dụng thường trú, yêu cầu đặc thù về chất lượng & vị trí dữ liệu."
         ],
         blocks: [
+          { type: "p", html: "Sự khác biệt chính nằm ở <span class='kw'>quyền kiểm soát hạ tầng, mức độ bảo mật</span> và tính chất ứng dụng triển khai:" },
           {
             type: "table",
-            headers: ["Tiêu chí", "Public Cloud (Công cộng)", "Private Cloud (Riêng tư)"],
+            headers: ["Tiêu chí", "Đám mây công cộng (Public Cloud)", "Đám mây riêng tư (Private Cloud)"],
             rows: [
-              ["Quyền sở hữu", "Nhà cung cấp thứ 3 (AWS, Azure, GCP) vận hành.", "Một tổ chức duy nhất sở hữu và vận hành."],
-              ["Chia sẻ hạ tầng", "Dùng chung vật lý (multi-tenant).", "Dành riêng (single-tenant), cách ly hoàn toàn."],
-              ["Chi phí", "Thấp, trả theo mức dùng (OpEx).", "Cao, đầu tư phần cứng & vận hành (CapEx)."],
-              ["Bảo mật & Kiểm soát", "Tốt nhưng ít kiểm soát sâu vật lý.", "Kiểm soát tối đa, dễ tuân thủ pháp lý."],
-              ["Khả năng mở rộng", "Gần như vô hạn, tự động co giãn.", "Giới hạn bởi hạ tầng vật lý đã đầu tư."],
-              ["Ứng dụng phù hợp", "Web, app di động, startup, dev/test, dữ liệu công khai.", "Ngân hàng, tài chính, y tế, chính phủ, dữ liệu mật."]
+              ["Đặc điểm", "Do nhà cung cấp bên ngoài duy trì, cung cấp rộng rãi qua Internet.", "Hạ tầng và dịch vụ xây dựng riêng cho một tổ chức trên nền ảo hóa nội bộ."],
+              ["Ưu điểm", "Giảm chi phí, tăng hiệu quả CNTT, không cần mua thêm thiết bị.", "Kiểm soát tối đa dữ liệu, bảo mật, chất lượng dịch vụ; điều chuyển tài nguyên nội bộ linh hoạt."],
+              ["Nhược điểm", "Lo ngại mất an ninh, hiệu suất, thiếu tin cậy và nguy cơ lệ thuộc API nhà cung cấp.", "Có thể gây xáo trộn cho cơ cấu tổ chức CNTT truyền thống của doanh nghiệp."],
+              ["Ứng dụng phù hợp", "Ứng dụng có tính tạm thời (tránh mua thiết bị) hoặc môi trường kiểm thử, phát triển theo nhu cầu.", "Ứng dụng thường trú, hoặc có yêu cầu đặc thù về chất lượng dịch vụ và vị trí dữ liệu."]
             ]
           }
         ]
@@ -553,26 +551,21 @@ window.STUDY_DATA = {
         code: "Câu 4",
         group: "CORE",
         points: null,
-        title: "Các mô hình dịch vụ Cloud (IaaS, PaaS, SaaS)",
-        question: "Trình bày IaaS, PaaS, SaaS, sự khác nhau giữa chúng và ví dụ dịch vụ phổ biến.",
+        title: "Các mô hình dịch vụ (IaaS, PaaS, SaaS) và ví dụ",
+        question: "Trình bày các mô hình dịch vụ điện toán đám mây (IaaS, PaaS, SaaS), sự khác nhau giữa chúng và ví dụ.",
         summaryPoints: [
-          "IaaS: NCC quản lý đến ảo hóa; KH quản lý OS, middleware, data, app (EC2, GCE, Azure VM).",
-          "PaaS: NCC quản lý đến runtime/OS; KH chỉ lo code và dữ liệu (App Engine, Elastic Beanstalk, Heroku).",
-          "SaaS: NCC quản lý toàn bộ; KH chỉ dùng và cấu hình (Gmail, M365, Zoom, Salesforce).",
-          "Mẹo nhớ: thuê mặt bằng/xe tự lái (IaaS) · thuê bếp tự nấu (PaaS) · vào nhà hàng ăn ngay (SaaS)."
+          "IaaS (Hạ tầng): cung cấp CPU, lưu trữ, mạng; KH tự quản lý HĐH, lưu trữ, tường lửa, cân bằng tải, ứng dụng (Amazon EC2, IBM Blue Cloud, Sun Grid).",
+          "PaaS (Nền tảng): cung cấp nền tảng & công cụ phát triển; KH chỉ quản lý ứng dụng nhưng ràng buộc công nghệ NCC (GAE, Force.com, IBM IT Factory, Yahoo Pipes).",
+          "SaaS (Phần mềm): phần mềm hoàn chỉnh trên Cloud; NCC quản lý toàn bộ (Google Apps/Docs, Salesforce.com, Dropbox, Mediafire, Bkav Cloud)."
         ],
         blocks: [
           { type: "figure", src: "assets/cloud_q4_service_models.png", caption: "Hình 2. Phân định trách nhiệm quản lý: On-premises, IaaS, PaaS và SaaS." },
-          {
-            type: "table",
-            headers: ["Mô hình", "Nhà cung cấp quản lý", "Khách hàng quản lý", "Ví dụ phổ biến"],
-            rows: [
-              ["IaaS (Hạ tầng)", "Máy chủ, lưu trữ, mạng, ảo hóa.", "OS, middleware, dữ liệu, ứng dụng.", "AWS EC2, GCE, Azure VM."],
-              ["PaaS (Nền tảng)", "Hạ tầng + OS, runtime, CSDL.", "Mã nguồn (code) và dữ liệu.", "App Engine, Elastic Beanstalk, Heroku."],
-              ["SaaS (Phần mềm)", "Toàn bộ từ hạ tầng đến ứng dụng.", "Sử dụng qua web/app, cấu hình user.", "Gmail, M365, Zoom, Salesforce."]
-            ]
-          },
-          { type: "callout", kind: "tip", html: "<strong>Mẹo nhớ nhanh:</strong> <span class='kw'>IaaS</span> = thuê mặt bằng/xe tự lái; <span class='kw'>PaaS</span> = thuê nhà bếp sẵn có tự nấu; <span class='kw'>SaaS</span> = vào nhà hàng gọi món ăn ngay." }
+          { type: "ul", items: [
+            "<strong>IaaS (Hạ tầng):</strong> Cung cấp <span class='kw'>CPU, lưu trữ, mạng</span>. Khách hàng tự quản lý HĐH, lưu trữ, tường lửa, cân bằng tải và ứng dụng. <em>Ví dụ:</em> <span class='kw'>Amazon EC2, IBM Blue Cloud, Sun Grid</span>.",
+            "<strong>PaaS (Nền tảng):</strong> Cung cấp nền tảng và công cụ phát triển. Khách hàng chỉ quản lý ứng dụng (nhưng <span class='kw'>bị ràng buộc công nghệ nhà cung cấp</span>). <em>Ví dụ:</em> <span class='kw'>Google App Engine (GAE), Force.com, IBM IT Factory, Yahoo Pipes</span>.",
+            "<strong>SaaS (Phần mềm):</strong> Cung cấp phần mềm hoàn chỉnh chạy trên Cloud; nhà cung cấp quản lý toàn bộ, người dùng chỉ sử dụng. <em>Ví dụ:</em> <span class='kw'>Google Apps (Gmail, Google Docs), Salesforce.com, Dropbox, Mediafire, Bkav Cloud</span>."
+          ]},
+          { type: "callout", kind: "tip", html: "<strong>Mẹo nhớ nhanh:</strong> <span class='kw'>IaaS</span> = thuê hạ tầng tự cài HĐH · <span class='kw'>PaaS</span> = thuê nền tảng code ứng dụng · <span class='kw'>SaaS</span> = dùng phần mềm hoàn chỉnh." }
         ]
       },
       {
@@ -580,26 +573,19 @@ window.STUDY_DATA = {
         code: "Câu 5",
         group: "DEPLOY",
         points: null,
-        title: "Thách thức khi triển khai Cloud và biện pháp",
-        question: "Nêu những thách thức chính khi triển khai và quản lý môi trường Cloud, đề xuất biện pháp khắc phục.",
+        title: "Thách thức triển khai, quản lý ĐTĐM và biện pháp khắc phục",
+        question: "Nêu những thách thức chính mà tổ chức phải đối mặt khi triển khai và quản lý môi trường điện toán đám mây. Đề xuất các biện pháp khắc phục.",
         summaryPoints: [
-          "Bảo mật & quyền riêng tư → Mã hóa, MFA, IAM.",
-          "Khó kiểm soát chi phí → Cảnh báo ngân sách, Reserved Instances, FinOps.",
-          "Vendor Lock-in → Docker, Kubernetes, Multi-cloud.",
-          "Thiếu nhân sự → Đào tạo, chứng chỉ Cloud. Downtime → Multi-AZ/Region, DR."
+          "Thách thức: lo ngại an ninh/riêng tư/mất dữ liệu; phụ thuộc tính sẵn dùng Internet/băng thông.",
+          "Lệ thuộc NCC (khó chuyển đổi do khác API); rào cản nhân lực CNTT, nhận thức lãnh đạo, chính sách, vốn, xáo trộn mô hình cũ (tại Việt Nam).",
+          "Biện pháp: thẩm định năng lực tài chính, an ninh & dự phòng (mạng, điện, kế hoạch khẩn cấp).",
+          "Kiểm soát bảo mật chặt (mã hóa, tách dữ liệu, vị trí dữ liệu); chọn Private/Hybrid cho dữ liệu quan trọng; đào tạo nhân lực & nâng cao nhận thức."
         ],
         blocks: [
-          {
-            type: "table",
-            headers: ["Thách thức chính", "Biện pháp khắc phục"],
-            rows: [
-              ["Bảo mật & Quyền riêng tư dữ liệu", "Mã hóa dữ liệu (lưu & truyền), MFA, phân quyền tối thiểu (IAM)."],
-              ["Khó kiểm soát chi phí (vượt ngân sách)", "Cảnh báo ngân sách, tắt tài nguyên rỗi, Reserved Instances, FinOps."],
-              ["Phụ thuộc nhà cung cấp (Vendor Lock-in)", "Dùng công nghệ mở (Docker, Kubernetes), chiến lược Multi-cloud."],
-              ["Thiếu hụt nhân sự có kỹ năng", "Đào tạo IT nội bộ, cấp chứng chỉ Cloud, hợp tác tư vấn."],
-              ["Rủi ro ngừng dịch vụ (Downtime)", "Dự phòng đa vùng (Multi-AZ/Region), sao lưu & khôi phục thảm họa (DR)."]
-            ]
-          }
+          { type: "ul", items: [
+            "<strong>Thách thức chính:</strong> Lo ngại <span class='kw'>an ninh, riêng tư và mất dữ liệu</span>; phụ thuộc tính sẵn dùng và đường truyền <span class='kw'>Internet/băng thông</span>; lệ thuộc nhà cung cấp (khó chuyển đổi do <span class='kw'>khác biệt API</span>); rào cản <span class='kw'>nhân lực CNTT, nhận thức lãnh đạo, chính sách, vốn</span> và xáo trộn mô hình cũ (tại Việt Nam).",
+            "<strong>Biện pháp khắc phục:</strong> Thẩm định năng lực tài chính, an ninh và yêu cầu <span class='kw'>phương án dự phòng</span> (mạng, điện, kế hoạch khẩn cấp); kiểm soát bảo mật chặt chẽ (<span class='kw'>mã hóa, tách dữ liệu, kiểm soát vị trí dữ liệu</span>); chọn <span class='kw'>Private/Hybrid Cloud</span> cho dữ liệu quan trọng; đào tạo nhân lực và nâng cao nhận thức."
+          ]}
         ]
       },
       {
@@ -607,24 +593,21 @@ window.STUDY_DATA = {
         code: "Câu 6",
         group: "DEPLOY",
         points: null,
-        title: "So sánh AWS, Microsoft Azure và Google Cloud (GCP)",
-        question: "Phân tích và so sánh AWS, Azure, GCP về tính năng, khả năng mở rộng và giá cả; chọn nhà cung cấp và giải thích.",
+        title: "So sánh AWS, Microsoft Azure và Google Cloud Platform (GCP)",
+        question: "Phân tích và so sánh AWS, Microsoft Azure và GCP về tính năng, khả năng mở rộng và giá cả. Đưa ra lựa chọn phù hợp.",
         summaryPoints: [
-          "AWS: thị phần lớn nhất (>200 dịch vụ), Region phủ rộng nhất, ổn định; giá phức tạp hơn.",
-          "Azure: tích hợp cực tốt hệ sinh thái Microsoft (Windows, Office 365, AD), mạnh Hybrid Cloud.",
-          "GCP: dẫn đầu Big Data, AI/ML (BigQuery, TensorFlow), Kubernetes; giá cạnh tranh (Sustained Use)."
+          "AWS: ra đời đầu tiên, hệ dịch vụ rộng nhất (EC2, S3, SimpleDB, SQS), Auto Scaling, trả theo thời gian/giảm giá đặt trước.",
+          "Azure: HĐH đám mây trên ảo hóa MS, tích hợp .NET, SQL, SharePoint, Office Live; mạnh hệ Windows, mô hình lai, ưu đãi bản quyền.",
+          "Google Cloud (GAE): PaaS cho Python/Java/PHP trên BigTable, GFS, DataStore; miễn phí 1GB lưu trữ & 5 triệu pageview/tháng; vượt mức trả thực dùng, đặt ngưỡng tối đa theo tuần; hạn chế phụ thuộc công nghệ Google.",
+          "Lựa chọn theo nhu cầu; nên thử gói miễn phí & công cụ tính giá trước khi quyết định."
         ],
         blocks: [
-          {
-            type: "table",
-            headers: ["Tiêu chí", "AWS (Amazon)", "Microsoft Azure", "Google Cloud (GCP)"],
-            rows: [
-              ["Thế mạnh & Tính năng", "Thị phần lớn nhất, >200 dịch vụ, ổn định cao.", "Tích hợp mạnh Microsoft (Windows, Office 365, AD).", "Dẫn đầu Big Data, AI/ML (BigQuery, TensorFlow), K8s."],
-              ["Khả năng mở rộng", "Rất cao, Region phủ rộng nhất toàn cầu.", "Rất cao, mạnh mô hình Hybrid Cloud.", "Rất cao, hạ tầng cáp quang riêng của Google."],
-              ["Giá cả", "Cạnh tranh, cấu trúc phức tạp; có gói trả trước.", "Linh hoạt; ưu đãi lớn nếu có bản quyền MS.", "Cạnh tranh nhất, tự giảm giá Sustained Use."]
-            ]
-          },
-          { type: "callout", kind: "info", html: "<strong>Gợi ý chọn:</strong> <span class='kw'>AWS</span> (ổn định, đa dạng, toàn cầu) · <span class='kw'>Azure</span> (đang dùng Windows/Office 365) · <span class='kw'>GCP</span> (tập trung dữ liệu lớn, AI)." }
+          { type: "ul", items: [
+            "<strong>AWS:</strong> Ra đời đầu tiên, hệ dịch vụ rộng nhất (<span class='kw'>EC2, S3, SimpleDB, SQS</span>). Mở rộng linh hoạt (<span class='kw'>Auto Scaling</span>); giá trả theo thời gian sử dụng, giảm giá khi đặt trước dài hạn.",
+            "<strong>Microsoft Azure:</strong> Hệ điều hành đám mây trên ảo hóa Microsoft; tích hợp <span class='kw'>.NET, SQL, SharePoint, Office Live</span>. Mạnh cho doanh nghiệp dùng hệ sinh thái Windows và mô hình lai; có ưu đãi bản quyền cho khách hàng Microsoft.",
+            "<strong>Google Cloud (GAE):</strong> Nền tảng PaaS cho ứng dụng web (<span class='kw'>Python, Java, PHP</span>) trên <span class='kw'>BigTable, GFS, DataStore</span>; tự động mở rộng. Có gói miễn phí (<span class='kw'>1GB lưu trữ, 5 triệu pageview/tháng</span>), vượt mức trả theo thực dùng, đặt được ngưỡng tối đa theo tuần. <em>Hạn chế:</em> phụ thuộc công nghệ Google."
+          ]},
+          { type: "callout", kind: "info", html: "<strong>Lựa chọn nhà cung cấp:</strong> <span class='kw'>AWS</span> khi cần dịch vụ đa dạng, trưởng thành · <span class='kw'>Azure</span> khi đã dùng Windows/Office/.NET · <span class='kw'>Google Cloud</span> khi cần phát triển web nhanh, chi phí thấp, xử lý dữ liệu lớn. Nên thử gói miễn phí và công cụ tính giá để so sánh trước khi quyết định." }
         ]
       },
       {
@@ -632,23 +615,25 @@ window.STUDY_DATA = {
         code: "Câu 7",
         group: "DEPLOY",
         points: null,
-        title: "Quy trình di chuyển ứng dụng từ On-premises lên Cloud",
-        question: "Trình bày các bước cần thiết để di chuyển ứng dụng từ on-premises sang Cloud, lợi ích và thách thức.",
+        title: "Di chuyển ứng dụng từ on-premises lên đám mây",
+        question: "Trình bày các bước cần thiết để di chuyển một ứng dụng từ môi trường on-premises sang đám mây, lợi ích và thách thức.",
         summaryPoints: [
-          "6 bước: (1) Đánh giá → (2) Lập kế hoạch → (3) Thiết kế kiến trúc → (4) Di chuyển thử nghiệm → (5) Kiểm thử → (6) Vận hành & Tối ưu.",
-          "Chiến lược: Rehost (Lift-and-Shift), Replatform, Refactor.",
-          "Lợi ích: tiết kiệm bảo trì, mở rộng tốt, sẵn sàng cao. Thách thức: downtime, lộ/mất dữ liệu, đổi kiến trúc."
+          "(1) Đánh giá ứng dụng, dữ liệu, hạ tầng hiện có; (2) Chọn mô hình, dịch vụ và nhà cung cấp.",
+          "(3) Lập kế hoạch chi phí, bảo mật, thời gian, dự phòng.",
+          "(4) Chuyển dữ liệu/ứng dụng (nguyên trạng, chỉnh sửa nhỏ hoặc viết lại), kết nối nội bộ qua Secure Data Connector của Google nếu cần.",
+          "(5) Kiểm thử hiệu năng, bảo mật, tương thích; (6) Chuyển đổi chính thức, giám sát, tối ưu chi phí & đào tạo.",
+          "Lợi ích (giảm phí đầu tư, hiệu suất, bảo trì, mở rộng) & Thách thức (an ninh, băng thông, lệ thuộc NCC) theo Mục 1 và 5."
         ],
         blocks: [
           { type: "ul", items: [
-            "<strong>1. Đánh giá (Assessment):</strong> Rà soát ứng dụng, dữ liệu, chi phí, mục tiêu.",
-            "<strong>2. Lập kế hoạch (Planning):</strong> Chọn NCC, mô hình &amp; chiến lược (<span class='kw'>Rehost, Replatform, Refactor</span>).",
-            "<strong>3. Thiết kế kiến trúc Cloud:</strong> Mạng, bảo mật, phân quyền, sao lưu.",
-            "<strong>4. Di chuyển thử nghiệm (Pilot/Migration):</strong> Chuyển phần nhỏ kiểm tra lỗi trước khi chuyển toàn bộ.",
-            "<strong>5. Kiểm thử (Testing):</strong> Kiểm tra hiệu năng, tính năng, bảo mật.",
-            "<strong>6. Vận hành &amp; Tối ưu (Optimization):</strong> Chuyển giao, giám sát và tối ưu chi phí."
+            "<strong>Bước 1:</strong> Đánh giá ứng dụng, dữ liệu và hạ tầng hiện có.",
+            "<strong>Bước 2:</strong> Chọn mô hình (Public/Private/Hybrid), dịch vụ (IaaS/PaaS/SaaS) và nhà cung cấp.",
+            "<strong>Bước 3:</strong> Lập kế hoạch chi phí, bảo mật, thời gian và phương án dự phòng.",
+            "<strong>Bước 4:</strong> Chuyển dữ liệu và ứng dụng (chuyển nguyên trạng, chỉnh sửa nhỏ hoặc viết lại cho phù hợp đám mây), kết nối với hệ thống nội bộ khi cần (như <span class='kw'>Secure Data Connector của Google</span>).",
+            "<strong>Bước 5:</strong> Kiểm thử hiệu năng, bảo mật, tương thích.",
+            "<strong>Bước 6:</strong> Chuyển đổi chính thức, giám sát, tối ưu chi phí và đào tạo người dùng."
           ]},
-          { type: "p", html: "<strong>Lợi ích:</strong> Tiết kiệm chi phí bảo trì hạ tầng cũ, mở rộng dễ, tính sẵn sàng cao. | <strong>Thách thức:</strong> <span class='kw'>Downtime</span>, rủi ro mất/lộ dữ liệu khi truyền tải, thay đổi kiến trúc mã nguồn." }
+          { type: "p", html: "<strong>Lợi ích và thách thức:</strong> Tương ứng với lợi ích (giảm chi phí đầu tư, tăng hiệu suất, dễ bảo trì, mở rộng) và thách thức (an ninh, băng thông, lệ thuộc nhà cung cấp) đã nêu ở <span class='kw'>Câu 1 và Câu 5</span>." }
         ]
       },
       {
@@ -656,18 +641,18 @@ window.STUDY_DATA = {
         code: "Câu 8",
         group: "DEPLOY",
         points: null,
-        title: "Mô hình Điện toán đám mây lai (Hybrid Cloud)",
+        title: "Mô hình điện toán đám mây lai (Hybrid Cloud)",
         question: "Trình bày khái niệm 'mô hình điện toán đám mây lai', lợi ích và thách thức.",
         summaryPoints: [
-          "Khái niệm: kết hợp Public Cloud + Private Cloud (hoặc on-premises) qua kết nối bảo mật.",
-          "Lợi ích: bảo mật dữ liệu nhạy cảm trên Private + mở rộng rẻ/xử lý đột biến (cloud bursting) trên Public.",
-          "Thách thức: kiến trúc phức tạp, khó đồng bộ, tốn phí đường truyền bảo mật, cần nhân sự giỏi."
+          "Khái niệm: kết hợp Public Cloud và Private Cloud; đưa nghiệp vụ/dữ liệu không quan trọng ra Public, giữ dữ liệu tối quan trọng trong Private.",
+          "Lợi ích: tận dụng ưu thế cả hai mô hình (tiết kiệm chi phí cho tác vụ tạm thời, bảo mật & đảm bảo chất lượng dịch vụ cho dữ liệu cốt lõi).",
+          "Thách thức: khó khăn khi triển khai cùng một ứng dụng trên cả hai môi trường sao cho kết nối và trao đổi dữ liệu hiệu quả."
         ],
         blocks: [
-          { type: "p", html: "<strong>Khái niệm:</strong> Kết hợp giữa <span class='kw'>Public Cloud</span> và <span class='kw'>Private Cloud</span> (hoặc on-premises), cho phép chia sẻ và di chuyển dữ liệu/ứng dụng linh hoạt qua kết nối bảo mật." },
+          { type: "p", html: "<strong>Khái niệm:</strong> Kết hợp <span class='kw'>Public Cloud</span> và <span class='kw'>Private Cloud</span>; đưa nghiệp vụ/dữ liệu không quan trọng ra Public Cloud và giữ <span class='kw'>dữ liệu tối quan trọng</span> trong Private Cloud." },
           { type: "ul", items: [
-            "<strong>Lợi ích:</strong> Lưu dữ liệu nhạy cảm trên Private + tận dụng khả năng mở rộng và chi phí rẻ của Public (xử lý lưu lượng đột biến – <span class='kw'>cloud bursting</span>).",
-            "<strong>Thách thức:</strong> Kiến trúc phức tạp, khó quản lý đồng bộ, tốn chi phí duy trì đường truyền bảo mật và đòi hỏi kỹ sư chuyên môn cao."
+            "<strong>Lợi ích:</strong> Tận dụng ưu thế cả hai mô hình (tiết kiệm chi phí cho tác vụ tạm thời, đồng thời bảo mật và đảm bảo chất lượng dịch vụ cho dữ liệu cốt lõi).",
+            "<strong>Thách thức:</strong> Khó khăn khi triển khai <span class='kw'>cùng một ứng dụng trên cả hai môi trường</span> sao cho kết nối và trao đổi dữ liệu hiệu quả."
           ]}
         ]
       },
@@ -676,22 +661,21 @@ window.STUDY_DATA = {
         code: "Câu 9",
         group: "ADV",
         points: null,
-        title: "Tương lai và vai trò của Điện toán đám mây",
-        question: "Dự đoán tương lai của điện toán đám mây và vai trò trong công nghiệp & đời sống hàng ngày.",
+        title: "Dự đoán tương lai của điện toán đám mây",
+        question: "Đưa ra các dự đoán về tương lai của điện toán đám mây và vai trò trong các ngành công nghiệp và cuộc sống hàng ngày.",
         summaryPoints: [
-          "Xu hướng: AI tạo sinh (Generative AI) & ML dưới dạng dịch vụ đám mây.",
-          "Edge Computing kết hợp Cloud giảm độ trễ cho IoT.",
-          "Serverless, Multi-cloud / Hybrid Cloud, và Green Cloud (tiết kiệm năng lượng).",
-          "Vai trò: hạ tầng thiết yếu như điện/nước cho cả doanh nghiệp và đời sống hằng ngày."
+          "Xu hướng mô hình: Đám mây lai (Hybrid Cloud) là tương lai gần của CNTT.",
+          "Vai trò chung: cơn sóng thần công nghệ, nhân tố chuyển đổi kinh doanh, hướng tới mọi thứ như một dịch vụ.",
+          "Xu hướng công nghệ: AI/Big Data, Edge, Serverless, Multi-cloud, bảo mật & tuân thủ.",
+          "Theo ngành: tài chính–ngân hàng, y tế, giáo dục, sản xuất (IoT/phân tích dữ liệu), chính phủ điện tử."
         ],
         blocks: [
           { type: "ul", items: [
-            "<strong>AI tạo sinh (Generative AI) &amp; ML:</strong> Tích hợp sâu dưới dạng dịch vụ đám mây.",
-            "<strong>Điện toán biên (Edge Computing):</strong> Kết hợp Cloud để giảm độ trễ cho IoT.",
-            "<strong>Serverless &amp; Multi-cloud / Hybrid:</strong> Tối ưu vận hành, không lo quản lý máy chủ.",
-            "<strong>Đám mây xanh (Green Cloud):</strong> Tiết kiệm năng lượng và bảo mật tự động."
-          ]},
-          { type: "p", html: "<strong>Vai trò:</strong> Trở thành hạ tầng thiết yếu như <span class='kw'>điện, nước</span> — thúc đẩy chuyển đổi số trong công nghiệp và vận hành học tập, thanh toán, mạng xã hội, giải trí hằng ngày." }
+            "<strong>Xu hướng mô hình:</strong> <span class='kw'>Đám mây lai (Hybrid Cloud)</span> được dự đoán là tương lai gần của CNTT.",
+            "<strong>Vai trò chung:</strong> Được ví như <span class='kw'>cơn sóng thần công nghệ</span>, là nhân tố thúc đẩy chuyển đổi kinh doanh, hướng tới việc mọi thứ cần thiết trong cuộc sống đều có thể cung cấp như một dịch vụ.",
+            "<strong>Xu hướng công nghệ:</strong> Kết hợp với <span class='kw'>AI và dữ liệu lớn, điện toán biên (edge), serverless và đa đám mây (multi-cloud)</span>; bảo mật và tuân thủ ngày càng được chú trọng.",
+            "<strong>Theo ngành:</strong> Tài chính - ngân hàng (xử lý giao dịch, bảo mật), y tế (lưu trữ hồ sơ, chẩn đoán từ xa), giáo dục (học trực tuyến), sản xuất (IoT, phân tích dữ liệu), chính phủ (dịch vụ công điện tử)."
+          ]}
         ]
       },
       {
@@ -699,23 +683,21 @@ window.STUDY_DATA = {
         code: "Câu 10",
         group: "ADV",
         points: null,
-        title: "Các bước đăng ký tài khoản AWS / Azure / GCP",
-        question: "Trình bày các bước đăng ký AWS account / Microsoft Azure account / Google Cloud account.",
+        title: "Các bước đăng ký tài khoản AWS / Azure / Google Cloud",
+        question: "Các bước đăng ký AWS account / Microsoft Azure account / Google Cloud account.",
         summaryPoints: [
-          "1. Vào trang chủ và chọn tạo tài khoản miễn phí (Free Tier).",
-          "2. Nhập email, tạo mật khẩu và xác minh email.",
-          "3. Điền thông tin cá nhân/tổ chức và chọn loại tài khoản.",
-          "4. Nhập thẻ thanh toán quốc tế (Visa/Mastercard) xác minh danh tính.",
-          "5. Xác thực OTP số điện thoại và chọn gói Basic Support miễn phí."
+          "AWS: aws.amazon.com → Create an AWS account → email/mật khẩu/tên → liên hệ → thẻ → xác minh SĐT → gói Basic miễn phí → AWS Console.",
+          "Azure: azure.microsoft.com → Start free → tài khoản MS → thông tin, xác minh SĐT, thẻ → đồng ý → Azure Portal (sinh viên có Azure for Students).",
+          "Google Cloud: cloud.google.com → Get started for free → tài khoản Google → quốc gia, đồng ý → thẻ xác minh → Cloud Console & tạo project đầu tiên.",
+          "Lưu ý chung: cần email, SĐT, thẻ Visa/Mastercard; nên đặt cảnh báo ngân sách tránh phát sinh phí."
         ],
         blocks: [
           { type: "ul", items: [
-            "<strong>1.</strong> Truy cập trang chủ (<span class='kw'>aws.amazon.com / azure.microsoft.com / cloud.google.com</span>), chọn tạo tài khoản <em>Free Tier</em>.",
-            "<strong>2.</strong> Nhập địa chỉ email, tạo mật khẩu và xác minh email.",
-            "<strong>3.</strong> Điền thông tin cá nhân/tổ chức và chọn loại tài khoản.",
-            "<strong>4.</strong> Nhập <span class='kw'>thẻ thanh toán quốc tế (Visa/Mastercard)</span> xác minh danh tính (trừ thử rất nhỏ rồi hoàn lại).",
-            "<strong>5.</strong> Xác thực số điện thoại qua <span class='kw'>mã OTP</span> và chọn gói <em>Basic Support</em> miễn phí."
-          ]}
+            "<strong>AWS:</strong> Vào <span class='kw'>aws.amazon.com</span> → Create an AWS account → nhập email, mật khẩu, tên tài khoản → khai báo thông tin liên hệ → nhập thẻ thanh toán → xác minh số điện thoại → chọn gói hỗ trợ (Basic miễn phí) → đăng nhập AWS Console.",
+            "<strong>Microsoft Azure:</strong> Vào <span class='kw'>azure.microsoft.com</span> → Start free → đăng nhập hoặc tạo tài khoản Microsoft → khai báo thông tin, xác minh điện thoại → xác minh thẻ → đồng ý điều khoản → vào Azure Portal. <em>Sinh viên có thể dùng <span class='kw'>Azure for Students</span> (xác minh email trường).</em>",
+            "<strong>Google Cloud:</strong> Vào <span class='kw'>cloud.google.com</span> → Get started for free → đăng nhập tài khoản Google → chọn quốc gia, đồng ý điều khoản → nhập thông tin thanh toán để xác minh → vào Cloud Console và tạo project đầu tiên."
+          ]},
+          { type: "callout", kind: "info", html: "<strong>Lưu ý chung:</strong> Cần email, số điện thoại và thẻ quốc tế (Visa/Mastercard); tài khoản mới thường có ưu đãi dùng thử, nên đặt <span class='kw'>cảnh báo ngân sách</span> để tránh phát sinh phí." }
         ]
       },
       {
@@ -723,20 +705,19 @@ window.STUDY_DATA = {
         code: "Câu 11",
         group: "ADV",
         points: null,
-        title: "Ví dụ dịch vụ Cloud đã từng sử dụng",
+        title: "Ví dụ về dịch vụ Cloud đã từng sử dụng",
         question: "Nêu ví dụ về dịch vụ Cloud mà anh/chị đã từng sử dụng.",
         summaryPoints: [
-          "Trả lời theo 3 ý: Tên dịch vụ → Thuộc mô hình nào → Lợi ích thực tế.",
-          "Google Drive / OneDrive (SaaS): lưu trữ, sao lưu, làm việc nhóm online.",
-          "Gmail / Microsoft 365 (SaaS): email, soạn thảo trực tuyến không cần cài nặng.",
-          "Google Colab (PaaS/SaaS) hoặc Firebase: chạy Python/AI, lưu CSDL cho đồ án."
+          "Lưu trữ & Văn phòng: Dropbox, Mediafire, Flickr, Google Docs.",
+          "Webmail & Bảo mật: Gmail, Yahoo Mail, Hotmail, Bkav Cloud.",
+          "Nền tảng & Hạ tầng: Google App Engine, Amazon S3/EC2, Windows Azure."
         ],
         blocks: [
-          { type: "callout", kind: "tip", html: "Công thức trả lời 3 ý: <strong>Tên dịch vụ → Thuộc mô hình nào → Lợi ích thực tế</strong>." },
+          { type: "p", html: "Có thể chọn các dịch vụ phổ biến được nhắc trong tài liệu để trình bày theo trải nghiệm cá nhân:" },
           { type: "ul", items: [
-            "<strong>Google Drive / OneDrive (<span class='kw'>SaaS</span>):</strong> Lưu trữ, sao lưu tài liệu học tập, chia sẻ làm việc nhóm mọi lúc mọi nơi.",
-            "<strong>Gmail / Microsoft 365 (<span class='kw'>SaaS</span>):</strong> Gửi email, soạn thảo văn bản trực tuyến không cần cài phần mềm nặng.",
-            "<strong>Google Colab (<span class='kw'>PaaS/SaaS</span>) / Firebase:</strong> Chạy code Python/AI hoặc lưu CSDL đồ án mà không cần tự dựng máy chủ."
+            "<strong>Lưu trữ &amp; Văn phòng:</strong> <span class='kw'>Dropbox, Mediafire, Flickr, Google Docs</span>.",
+            "<strong>Webmail &amp; Bảo mật:</strong> <span class='kw'>Gmail, Yahoo Mail, Hotmail, Bkav Cloud</span>.",
+            "<strong>Nền tảng &amp; Hạ tầng:</strong> <span class='kw'>Google App Engine, Amazon S3/EC2, Windows Azure</span>."
           ]}
         ]
       },
@@ -745,26 +726,19 @@ window.STUDY_DATA = {
         code: "Câu 12",
         group: "ADV",
         points: null,
-        title: "Kỹ thuật ảo hóa (Virtualization)",
+        title: "Kỹ thuật ảo hóa trong điện toán đám mây",
         question: "Trình bày kỹ thuật ảo hóa trong điện toán đám mây.",
         summaryPoints: [
-          "Khái niệm: tạo phiên bản ảo (VM, mạng ảo, ổ cứng ảo) chạy nhiều OS độc lập trên 1 máy chủ vật lý.",
-          "Hypervisor: phần mềm quản lý máy ảo, phân bổ CPU/RAM/ổ cứng và cô lập các VM.",
-          "Type 1 (Bare-metal: ESXi, Hyper-V, KVM) vs. Type 2 (Hosted: VirtualBox, VMware Workstation).",
-          "Vai trò: tối ưu phần cứng, tiết kiệm điện, tạo/xóa/di chuyển nhanh, cô lập lỗi."
+          "Khái niệm: nền tảng cốt lõi của ĐTĐM, tầng trung gian gom tài nguyên rời rạc thành khối tổng thể phân bổ theo nhu cầu; trọng tâm ảo hóa máy chủ.",
+          "3 phương pháp phổ biến: ảo hóa máy chủ (Server Virtualization), ảo hóa ứng dụng (Application Virtualization), ảo hóa lưu trữ (nhắc tới công nghệ Hyper-V).",
+          "Lợi ích: tăng tỷ lệ sử dụng & hợp nhất tài nguyên, giảm điện năng, tiết kiệm không gian, khắc phục rủi ro, giảm chi phí vận hành/bảo dưỡng."
         ],
         blocks: [
-          { type: "p", html: "<strong>Khái niệm:</strong> Tạo phiên bản ảo (<span class='kw'>VM, mạng ảo, ổ cứng ảo</span>) từ phần cứng vật lý, cho phép nhiều hệ điều hành chạy đồng thời và độc lập trên cùng 1 máy chủ." },
-          { type: "p", html: "<strong>Thành phần cốt lõi – Hypervisor:</strong> Nằm giữa phần cứng và máy ảo, phân bổ CPU/RAM/ổ cứng và đảm bảo các máy ảo không can thiệp nhau." },
-          {
-            type: "table",
-            headers: ["Loại Hypervisor", "Vị trí cài đặt & Ví dụ", "Đặc điểm & Ứng dụng"],
-            rows: [
-              ["Type 1 (Bare-metal)", "Cài trực tiếp lên phần cứng (VMware ESXi, Hyper-V, KVM).", "Hiệu năng cao, dùng trong trung tâm dữ liệu Cloud."],
-              ["Type 2 (Hosted)", "Cài trên hệ điều hành chủ (VirtualBox, VMware Workstation).", "Dễ cài đặt, dùng học tập và thử nghiệm."]
-            ]
-          },
-          { type: "p", html: "<strong>Vai trò:</strong> Tối ưu hiệu suất phần cứng, tiết kiệm điện, tạo/xóa/di chuyển máy chủ nhanh và <span class='kw'>cô lập lỗi</span> giữa các khách hàng." }
+          { type: "ul", items: [
+            "<strong>Khái niệm:</strong> Nền tảng cốt lõi của ĐTĐM, tạo tầng trung gian giữa phần cứng và phần mềm để <span class='kw'>gom tài nguyên rời rạc thành khối tổng thể</span> phân bổ theo nhu cầu. Trọng tâm là <span class='kw'>ảo hóa máy chủ</span> (một máy vật lý thành nhiều máy ảo độc lập).",
+            "<strong>Phương pháp phổ biến:</strong> <span class='kw'>Ảo hóa máy chủ (Server Virtualization), ảo hóa ứng dụng (Application Virtualization), ảo hóa lưu trữ</span> (tài liệu nhắc đến công nghệ <span class='kw'>Hyper-V</span>).",
+            "<strong>Lợi ích:</strong> Tăng tỷ lệ sử dụng và hợp nhất tài nguyên, giảm điện năng, tiết kiệm không gian, khắc phục rủi ro và giảm chi phí vận hành/bảo dưỡng."
+          ]}
         ]
       },
       {
@@ -772,26 +746,25 @@ window.STUDY_DATA = {
         code: "Câu 13",
         group: "ADV",
         points: null,
-        title: "Nguy cơ và biện pháp bảo mật trên Cloud",
+        title: "Nguy cơ bảo mật và các biện pháp bảo mật",
         question: "Trình bày các nguy cơ bảo mật và các biện pháp bảo mật trong điện toán đám mây.",
         summaryPoints: [
-          "Rò rỉ/mất dữ liệu → Mã hóa (at rest & in transit), sao lưu tự động.",
-          "Cấu hình sai (Misconfiguration) → Kiểm tra tự động, an toàn mặc định.",
-          "Đánh cắp tài khoản (phishing) → MFA, phân quyền tối thiểu (IAM / Least Privilege).",
-          "DDoS/API không an toàn → WAF, chống DDoS, xác thực API. Nội bộ → Audit Logging."
+          "Nguy cơ: dữ liệu tập trung bên thứ ba dễ bị chiếm dụng; mất tính riêng tư; mất dữ liệu vĩnh viễn khi dịch vụ ngừng; mất kiểm soát vị trí lưu trữ.",
+          "7 nguyên tắc Gartner cho SaaS: (1) Kiểm soát quyền truy cập đặc quyền; (2) Tuân thủ quy tắc & kiểm nghiệm bảo mật bên ngoài; (3) Kiểm soát vị trí lưu trữ dữ liệu.",
+          "(4) Tách dữ liệu & mã hóa được chuyên gia kiểm duyệt; (5) Giám sát & ứng phó kịp thời; (6) Thiết kế cấu trúc bảo mật phù hợp; (7) Đảm bảo an ninh vật lý tại trung tâm dữ liệu."
         ],
         blocks: [
-          {
-            type: "table",
-            headers: ["Nguy cơ bảo mật phổ biến", "Biện pháp bảo mật tương ứng"],
-            rows: [
-              ["Rò rỉ / Mất mát dữ liệu: lộ khóa, lỗi hệ thống.", "Mã hóa (Encryption at rest & in transit), sao lưu tự động."],
-              ["Cấu hình sai (Misconfiguration): mở công khai dữ liệu.", "Kiểm tra tự động thường xuyên, nguyên tắc an toàn mặc định."],
-              ["Đánh cắp tài khoản: phishing, mật khẩu yếu.", "Bắt buộc MFA, phân quyền tối thiểu (IAM / Least Privilege)."],
-              ["Tấn công DDoS & API không an toàn.", "Tường lửa ứng dụng web (WAF), chống DDoS, xác thực API."],
-              ["Mối đe dọa nội bộ (Insider Threat).", "Ghi nhật ký giám sát (Audit Logging), thu hồi quyền ngay khi nghỉ."]
-            ]
-          }
+          { type: "p", html: "<strong>Nguy cơ bảo mật:</strong> Dữ liệu tập trung trên hạ tầng bên thứ ba dễ bị <span class='kw'>chiếm dụng</span> nếu bị tấn công; <span class='kw'>mất tính riêng tư</span> (khai thác sai mục đích); <span class='kw'>mất dữ liệu vĩnh viễn</span> khi dịch vụ ngừng hoạt động; <span class='kw'>mất kiểm soát vị trí lưu trữ</span>." },
+          { type: "p", html: "<strong>Biện pháp bảo mật (7 nguyên tắc Gartner cho SaaS):</strong>" },
+          { type: "ul", items: [
+            "<strong>(1)</strong> <span class='kw'>Kiểm soát quyền truy cập đặc quyền</span>.",
+            "<strong>(2)</strong> Tuân thủ quy tắc và <span class='kw'>kiểm nghiệm bảo mật từ bên ngoài</span>.",
+            "<strong>(3)</strong> <span class='kw'>Kiểm soát vị trí lưu trữ dữ liệu</span>.",
+            "<strong>(4)</strong> <span class='kw'>Tách dữ liệu và áp dụng mã hóa</span> được chuyên gia kiểm duyệt.",
+            "<strong>(5)</strong> <span class='kw'>Giám sát và ứng phó kịp thời</span>.",
+            "<strong>(6)</strong> <span class='kw'>Thiết kế cấu trúc bảo mật</span> phù hợp.",
+            "<strong>(7)</strong> Đảm bảo <span class='kw'>an ninh vật lý tại trung tâm dữ liệu</span> (kèm kiểm tra an ninh và kế hoạch khẩn cấp của nhà cung cấp)."
+          ]}
         ]
       }
     ]
