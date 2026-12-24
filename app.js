@@ -6,7 +6,8 @@
     mode: "study",
     status: {}, // { [questionId]: "unseen" | "review" | "mastered" }
     blurMode: false,
-    playbackRate: 1
+    playbackRate: 1,
+    voiceId: "mp3-google"
   };
 
   let state = loadState();
@@ -22,10 +23,17 @@
 
   // Podcast state
   const audioEl = document.getElementById("podcastAudio");
+  const synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
   let podSubject = state.subject;
   let podIndex = -1;
   let podAutoNext = true;
   let podSeeking = false;
+  let viVoices = [];
+  let speechPlaying = false;
+  let speechPaused = false;
+  let speechSentences = [];
+  let speechSentIdx = 0;
+  let speechRunToken = 0;
   const SPEEDS = [0.85, 1, 1.15, 1.25, 1.5];
 
   // Exam state
@@ -303,7 +311,15 @@
     updateAudioButtons();
   }
 
-  // ============ MODE 5: PODCAST & AUDIO ============
+  // ============ MODE 5: PODCAST & AUDIO (MP3 + Multi-Voice Web Speech) ============
+  function isUsingSpeech() {
+    return Boolean(state.voiceId && state.voiceId.startsWith("speech:") && synth);
+  }
+
+  function isAnyPlaying() {
+    return isUsingSpeech() ? (speechPlaying && !speechPaused) : !audioEl.paused;
+  }
+
   function getPodList(subjId = state.subject) {
     return (window.PODCAST_DATA && window.PODCAST_DATA[subjId]) ? window.PODCAST_DATA[subjId] : [];
   }
@@ -315,7 +331,7 @@
 
   function isTrackPlaying(qid) {
     const t = getActiveTrack();
-    return Boolean(t && t.id === qid && !audioEl.paused);
+    return Boolean(t && t.id === qid && isAnyPlaying());
   }
 
   function formatTime(sec) {
@@ -323,6 +339,149 @@
     const m = Math.floor(sec / 60);
     const s = Math.floor(sec % 60);
     return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function formatVoiceLabel(v) {
+    const isNatural = /natural|online/i.test(v.name);
+    let clean = v.name
+      .replace(/^Microsoft\s+/i, "")
+      .replace(/\s+Online\s*\(Natural\)\s*-\s*Vietnamese.*$/i, "")
+      .replace(/\s*\(Vietnamese.*\)$/i, "")
+      .trim();
+    if (/hoaimy/i.test(clean)) clean = "Hoài My (Nữ – Tự nhiên)";
+    else if (/namminh/i.test(clean)) clean = "Nam Minh (Nam – Tự nhiên)";
+    return `${isNatural ? "⭐ " : "🗣️ "}${clean}`;
+  }
+
+  function populateVoiceSelector() {
+    const sel = $("podVoiceSelect");
+    if (!sel) return;
+    if (synth) {
+      const all = synth.getVoices() || [];
+      viVoices = all
+        .filter((v) => /^vi/i.test(v.lang))
+        .sort((a, b) => {
+          const an = /natural|online/i.test(a.name) ? 0 : 1;
+          const bn = /natural|online/i.test(b.name) ? 0 : 1;
+          return an - bn || a.name.localeCompare(b.name);
+        });
+    } else {
+      viVoices = [];
+    }
+
+    const opts = [
+      `<option value="mp3-google">🎵 Giọng Nữ chuẩn (MP3 – Ổn định mọi máy)</option>`
+    ];
+    viVoices.forEach((v) => {
+      opts.push(`<option value="speech:${escapeHtml(v.voiceURI)}">${escapeHtml(formatVoiceLabel(v))}</option>`);
+    });
+    sel.innerHTML = opts.join("");
+
+    // Restore saved voice if still available
+    const valid = state.voiceId === "mp3-google" ||
+      viVoices.some((v) => `speech:${v.voiceURI}` === state.voiceId);
+    if (!valid) state.voiceId = "mp3-google";
+    sel.value = state.voiceId;
+
+    const note = $("podVoiceNote");
+    if (note) {
+      if (viVoices.length > 0) {
+        note.textContent = `Đã tìm thấy ${viVoices.length} giọng tiếng Việt trên trình duyệt này (⭐ = giọng tự nhiên).`;
+      } else {
+        note.textContent = "💡 Mở trên Microsoft Edge để có thêm giọng Hoài My (nữ) & Nam Minh (nam) tự nhiên.";
+      }
+    }
+  }
+
+  function findSelectedSpeechVoice() {
+    const uri = state.voiceId.replace(/^speech:/, "");
+    return viVoices.find((v) => v.voiceURI === uri) || viVoices[0] || null;
+  }
+
+  function splitSentences(text) {
+    return String(text || "")
+      .split(/(?<=[.!?])\s+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+  }
+
+  function stopSpeech() {
+    speechRunToken += 1;
+    speechPlaying = false;
+    speechPaused = false;
+    if (synth) {
+      try { synth.cancel(); } catch { /* ignore */ }
+    }
+  }
+
+  function stopAllAudio() {
+    stopSpeech();
+    audioEl.pause();
+  }
+
+  function speakCurrentSentence(token) {
+    if (!synth || token !== speechRunToken) return;
+    if (speechSentIdx >= speechSentences.length) {
+      speechPlaying = false;
+      speechPaused = false;
+      if (podAutoNext) {
+        const list = getPodList(podSubject);
+        if (podIndex + 1 < list.length) {
+          playTrack(podSubject, podIndex + 1, true);
+          return;
+        }
+      }
+      renderPodcastPlayerUI();
+      renderPodcastPlaylist();
+      updateAudioButtons();
+      return;
+    }
+
+    const total = speechSentences.length;
+    const utt = new SpeechSynthesisUtterance(speechSentences[speechSentIdx]);
+    const voice = findSelectedSpeechVoice();
+    if (voice) utt.voice = voice;
+    utt.lang = voice ? voice.lang : "vi-VN";
+    utt.rate = Number(state.playbackRate) || 1;
+
+    $("podSeek").value = ((speechSentIdx + 1) / total) * 100;
+    $("podCurrentTime").textContent = `Câu ${speechSentIdx + 1}`;
+    $("podDuration").textContent = `${total} câu`;
+
+    utt.onend = () => {
+      if (token !== speechRunToken || speechPaused) return;
+      speechSentIdx += 1;
+      speakCurrentSentence(token);
+    };
+    utt.onerror = () => {
+      if (token !== speechRunToken) return;
+      speechPlaying = false;
+      speechPaused = false;
+      renderPodcastPlayerUI();
+      renderPodcastPlaylist();
+      updateAudioButtons();
+    };
+
+    try {
+      synth.speak(utt);
+    } catch {
+      speechPlaying = false;
+    }
+  }
+
+  function startSpeechTrack(track, startSentenceIdx = 0) {
+    stopAllAudio();
+    const raw = track.ttsText || track.transcript;
+    speechSentences = splitSentences(raw);
+    speechSentIdx = Math.max(0, Math.min(startSentenceIdx, speechSentences.length - 1));
+    speechPlaying = true;
+    speechPaused = false;
+    const token = speechRunToken;
+    renderPodcastPlayerUI();
+    renderPodcastPlaylist();
+    updateAudioButtons();
+    updateMiniPlayerVisibility();
+    speakCurrentSentence(token);
   }
 
   function applyPlaybackRate(rate) {
@@ -333,6 +492,38 @@
       b.classList.toggle("active", Number(b.dataset.speed) === rate);
     });
     $("miniSpeedBtn").textContent = `${rate}x`;
+    if (isUsingSpeech() && speechPlaying && !speechPaused) {
+      const track = getActiveTrack();
+      if (track) startSpeechTrack(track, speechSentIdx);
+    }
+  }
+
+  function togglePlayPause() {
+    const track = getActiveTrack();
+    if (!track) {
+      playTrack(state.subject, 0, true);
+      return;
+    }
+    if (isUsingSpeech()) {
+      if (speechPlaying && !speechPaused) {
+        speechPaused = true;
+        speechRunToken += 1;
+        if (synth) synth.cancel();
+      } else {
+        startSpeechTrack(track, speechSentIdx < speechSentences.length ? speechSentIdx : 0);
+      }
+      renderPodcastPlayerUI();
+      renderPodcastPlaylist();
+      updateAudioButtons();
+    } else {
+      if (audioEl.getAttribute("src") !== track.audio) {
+        playTrack(podSubject, podIndex, podAutoNext);
+      } else if (audioEl.paused) {
+        audioEl.play().catch(() => {});
+      } else {
+        audioEl.pause();
+      }
+    }
   }
 
   function updateMediaSession(track) {
@@ -344,8 +535,8 @@
         artist: subj ? subj.name : "Ôn Tập Tự Luận",
         album: "Podcast Ôn Thi Tự Luận"
       });
-      navigator.mediaSession.setActionHandler("play", () => audioEl.play());
-      navigator.mediaSession.setActionHandler("pause", () => audioEl.pause());
+      navigator.mediaSession.setActionHandler("play", () => togglePlayPause());
+      navigator.mediaSession.setActionHandler("pause", () => togglePlayPause());
       navigator.mediaSession.setActionHandler("previoustrack", () => playAdjacentTrack(-1));
       navigator.mediaSession.setActionHandler("nexttrack", () => playAdjacentTrack(1));
     } catch { /* ignore */ }
@@ -358,14 +549,20 @@
     podIndex = index;
     podAutoNext = autoNext;
     const track = list[index];
+    updateMediaSession(track);
 
+    if (isUsingSpeech()) {
+      startSpeechTrack(track, 0);
+      return;
+    }
+
+    stopSpeech();
     if (audioEl.getAttribute("src") !== track.audio) {
       audioEl.setAttribute("src", track.audio);
       audioEl.load();
     }
     audioEl.playbackRate = state.playbackRate || 1;
     audioEl.play().catch(() => {});
-    updateMediaSession(track);
     renderPodcastPlayerUI();
     renderPodcastPlaylist();
     updateAudioButtons();
@@ -379,11 +576,7 @@
     if (idx === -1) return;
     const active = getActiveTrack();
     if (active && active.id === qid && podSubject === subjId) {
-      if (audioEl.paused) {
-        audioEl.play().catch(() => {});
-      } else {
-        audioEl.pause();
-      }
+      togglePlayPause();
       return;
     }
     playTrack(subjId, idx, false);
@@ -401,6 +594,7 @@
   function renderPodcastPlayerUI() {
     const track = getActiveTrack();
     const subj = window.STUDY_DATA[state.subject];
+    const playing = isAnyPlaying();
     $("podSubjectBadge").textContent = track
       ? `${window.STUDY_DATA[podSubject].shortName} · ${track.code}`
       : subj.shortName;
@@ -410,23 +604,24 @@
       $("podTrackSub").textContent = podAutoNext ? "Đang bật tự động chuyển câu tiếp theo" : "Đang phát lẻ câu này";
       $("podTranscriptText").textContent = track.transcript;
       $("miniTitle").textContent = `${track.code} – ${track.title}`;
-      $("miniSub").textContent = window.STUDY_DATA[podSubject].shortName + (audioEl.paused ? " · Tạm dừng" : " · Đang đọc");
+      $("miniSub").textContent = window.STUDY_DATA[podSubject].shortName + (playing ? " · Đang đọc" : " · Tạm dừng");
     } else {
       $("podTrackTitle").textContent = "Chọn một câu hoặc nhấn Nghe trọn bộ";
       $("podTrackSub").textContent = "Tự động đọc nối tiếp toàn bộ câu hỏi của môn đang chọn.";
       $("podTranscriptText").textContent = "Lời thoại sẽ hiển thị ở đây khi bạn chọn câu nghe.";
     }
-    const playIcon = audioEl.paused ? "▶" : "⏸";
+    const playIcon = playing ? "⏸" : "▶";
     $("podPlayBtn").textContent = playIcon;
     $("miniPlayBtn").textContent = playIcon;
   }
 
   function renderPodcastPlaylist() {
     const list = getPodList(state.subject);
+    const playing = isAnyPlaying();
     $("podPlaylistCount").textContent = list.length;
     $("podPlaylist").innerHTML = list.map((t, idx) => {
       const isActive = podSubject === state.subject && podIndex === idx;
-      const icon = isActive ? (audioEl.paused ? "⏸" : "🔊") : "▶";
+      const icon = isActive ? (playing ? "🔊" : "⏸") : "▶";
       return `
         <button type="button" class="playlist-item ${isActive ? "active" : ""}" data-pod-idx="${idx}">
           <span class="pl-left">
@@ -830,29 +1025,66 @@
       }
     });
     $("podSeek").addEventListener("change", () => {
-      if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+      if (isUsingSpeech()) {
+        if (speechSentences.length > 0) {
+          const targetIdx = Math.min(
+            speechSentences.length - 1,
+            Math.floor((Number($("podSeek").value) / 100) * speechSentences.length)
+          );
+          const track = getActiveTrack();
+          if (track) startSpeechTrack(track, targetIdx);
+        }
+      } else if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
         audioEl.currentTime = (Number($("podSeek").value) / 100) * audioEl.duration;
       }
       podSeeking = false;
     });
-    $("podPlayBtn").addEventListener("click", () => {
-      if (!getActiveTrack()) {
-        playTrack(state.subject, 0, true);
-      } else if (audioEl.paused) {
-        audioEl.play().catch(() => {});
-      } else {
-        audioEl.pause();
-      }
-    });
+    $("podPlayBtn").addEventListener("click", togglePlayPause);
     $("podPlayAllBtn").addEventListener("click", () => playTrack(state.subject, 0, true));
     $("podPrevBtn").addEventListener("click", () => playAdjacentTrack(-1));
     $("podNextBtn").addEventListener("click", () => playAdjacentTrack(1));
     $("podBack10Btn").addEventListener("click", () => {
-      audioEl.currentTime = Math.max(0, audioEl.currentTime - 10);
+      if (isUsingSpeech()) {
+        const track = getActiveTrack();
+        if (track) startSpeechTrack(track, Math.max(0, speechSentIdx - 1));
+      } else {
+        audioEl.currentTime = Math.max(0, audioEl.currentTime - 10);
+      }
     });
     $("podFwd10Btn").addEventListener("click", () => {
-      if (Number.isFinite(audioEl.duration)) {
+      if (isUsingSpeech()) {
+        const track = getActiveTrack();
+        if (track) startSpeechTrack(track, Math.min(speechSentences.length - 1, speechSentIdx + 1));
+      } else if (Number.isFinite(audioEl.duration)) {
         audioEl.currentTime = Math.min(audioEl.duration, audioEl.currentTime + 10);
+      }
+    });
+    $("podVoiceSelect").addEventListener("change", (e) => {
+      const wasPlaying = isAnyPlaying();
+      stopAllAudio();
+      state.voiceId = e.target.value;
+      saveState();
+      if (wasPlaying && getActiveTrack()) {
+        playTrack(podSubject, podIndex, podAutoNext);
+      } else {
+        renderPodcastPlayerUI();
+        renderPodcastPlaylist();
+        updateAudioButtons();
+      }
+    });
+    $("podTestVoiceBtn").addEventListener("click", () => {
+      if (isUsingSpeech()) {
+        stopAllAudio();
+        const utt = new SpeechSynthesisUtterance(
+          "Xin chào bạn! Mình sẽ đồng hành cùng bạn ôn tập tự luận hai môn hôm nay."
+        );
+        const voice = findSelectedSpeechVoice();
+        if (voice) utt.voice = voice;
+        utt.lang = voice ? voice.lang : "vi-VN";
+        utt.rate = Number(state.playbackRate) || 1;
+        synth.speak(utt);
+      } else {
+        playTrack(state.subject, 0, false);
       }
     });
     document.querySelectorAll(".speed-btn").forEach((btn) => {
@@ -866,10 +1098,7 @@
 
     // Mini player
     $("miniOpenPodcast").addEventListener("click", () => switchMode("podcast"));
-    $("miniPlayBtn").addEventListener("click", () => {
-      if (audioEl.paused) audioEl.play().catch(() => {});
-      else audioEl.pause();
-    });
+    $("miniPlayBtn").addEventListener("click", togglePlayPause);
     $("miniNextBtn").addEventListener("click", () => playAdjacentTrack(1));
     $("miniSpeedBtn").addEventListener("click", () => {
       const curIdx = SPEEDS.indexOf(Number(state.playbackRate));
@@ -877,7 +1106,7 @@
       applyPlaybackRate(nextRate);
     });
     $("miniCloseBtn").addEventListener("click", () => {
-      audioEl.pause();
+      stopAllAudio();
       audioEl.removeAttribute("src");
       podIndex = -1;
       renderPodcastPlayerUI();
@@ -941,6 +1170,13 @@
   // Init
   applyTheme();
   applyBlurMode();
+  populateVoiceSelector();
+  if (synth) {
+    if ("onvoiceschanged" in synth) {
+      synth.addEventListener("voiceschanged", populateVoiceSelector);
+    }
+    setTimeout(populateVoiceSelector, 450);
+  }
   applyPlaybackRate(Number(state.playbackRate) || 1);
   document.querySelectorAll(".subject-btn").forEach((btn) => {
     const active = btn.dataset.subject === state.subject;
