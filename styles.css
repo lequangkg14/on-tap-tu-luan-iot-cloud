@@ -275,6 +275,33 @@ button, input, select, textarea {
   margin-bottom: 14px;
 }
 
+.quick-drill-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-decoration: none;
+  background: var(--primary-soft);
+  border: 1.5px solid var(--primary);
+  color: var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+.quick-drill-banner:hover {
+  background: #D6EAF8;
+}
+[data-theme="dark"] .quick-drill-banner:hover {
+  background: rgba(56, 189, 248, 0.22);
+}
+.qd-arrow {
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .search-row {
   display: flex;
   gap: 8px;
@@ -1536,7 +1563,34 @@ body.blur-mode .study-table td.revealed {
 
 @media (max-width: 420px) {
   .brand-text h1 { font-size: 15.5px; }
-  .search-row { flex-direction: column; }
+  .quick-drill-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-decoration: none;
+  background: var(--primary-soft);
+  border: 1.5px solid var(--primary);
+  color: var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+.quick-drill-banner:hover {
+  background: #D6EAF8;
+}
+[data-theme="dark"] .quick-drill-banner:hover {
+  background: rgba(56, 189, 248, 0.22);
+}
+.qd-arrow {
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.search-row { flex-direction: column; }
   .btn-blur { width: 100%; }
 }
 

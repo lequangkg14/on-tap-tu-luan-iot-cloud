@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1B4F72">
+  <title>Thẻ Nhớ Đặc Trưng Giao Thức IoT – TEL1482 (Nhóm A)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F7FA;
+      --surface: #FFFFFF;
+      --surface-alt: #EEF4F8;
+      --border: #D5DFE8;
+      --text: #1B2631;
+      --muted: #566573;
+      --primary: #1B4F72;
+      --primary-soft: #EBF5FB;
+      --ok: #1E8449;
+      --ok-soft: #EAFAF1;
+      --warn: #B7791F;
+      --warn-soft: #FEF9E7;
+      --bad: #B03A2E;
+      --bad-soft: #FDEDEC;
+      --shadow: 0 6px 24px rgba(27, 79, 114, 0.10);
+      --radius: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --surface-alt: #273449;
+      --border: #334155;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --primary: #38BDF8;
+      --primary-soft: rgba(56, 189, 248, 0.14);
+      --ok: #4ADE80;
+      --ok-soft: rgba(74, 222, 128, 0.14);
+      --warn: #FBBF24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --bad: #F87171;
+      --bad-soft: rgba(248, 113, 113, 0.14);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.5;
+      touch-action: manipulation;
+    }
+
+    button, select, input { font-family: inherit; color: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+    }
+
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+
+    .icon-btn {
+      min-width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0 10px;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 14px calc(32px + env(safe-area-inset-bottom));
+    }
+
+    /* Progress bar */
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+    }
+
+    .prog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .prog-stats {
+      display: flex;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .st-ok { color: var(--ok); }
+    .st-bad { color: var(--bad); }
+
+    .prog-bar {
+      height: 8px;
+      border-radius: 99px;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ok);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    /* Filters */
+    .filter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .pill-row::-webkit-scrollbar { display: none; }
+
+    .pill {
+      min-height: 36px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .pill.active {
+      background: #1B4F72;
+      border-color: #1B4F72;
+      color: #FFFFFF;
+    }
+    [data-theme="dark"] .pill.active {
+      background: #0284C7;
+      border-color: #0284C7;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--surface-alt);
+      padding: 3px;
+      border-radius: 10px;
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .seg-btn {
+      min-height: 34px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .mini-ctrl {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .btn {
+      min-height: 40px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: #1B4F72;
+      border-color: #1B4F72;
+      color: #FFFFFF;
+    }
+    [data-theme="dark"] .btn-primary {
+      background: #0284C7;
+      border-color: #0284C7;
+    }
+
+    /* Flashcard 3D */
+    .stage {
+      perspective: 1200px;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+      transform-style: preserve-3d;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .card.flipped { transform: rotateY(180deg); }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .face-back {
+      transform: rotateY(180deg);
+      border-color: var(--primary);
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .badge-crit {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+    .badge-ok { background: var(--ok-soft); color: var(--ok); }
+    .badge-bad { background: var(--bad-soft); color: var(--bad); }
+
+    .proto-name {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.3px;
+    }
+
+    .q-text {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .tap-hint {
+      margin-top: 18px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .ans-main {
+      margin: 0 0 10px;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .ans-tip {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      background: var(--surface-alt);
+      padding: 8px 12px;
+      border-radius: 10px;
+      max-width: 95%;
+    }
+
+    /* Controls */
+    .nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .rate-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .rate-btn {
+      min-height: 48px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rate-btn:active { transform: scale(0.97); }
+    .rate-bad { border-color: var(--bad); color: var(--bad); background: var(--bad-soft); }
+    .rate-ok { border-color: var(--ok); color: var(--ok); background: var(--ok-soft); }
+
+    .counter-line {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 10px 0 0;
+    }
+
+    /* Quiz / Typing mode */
+    .quiz-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 18px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .quiz-input {
+      width: 100%;
+      min-height: 48px;
+      font-size: 16px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      margin-top: 14px;
+      outline: none;
+    }
+    .quiz-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .quiz-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .quiz-reveal {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      text-align: left;
+    }
+
+    .quiz-reveal strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    .quiz-reveal .rev-ans {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .quiz-reveal .rev-tip {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Done / empty */
+    .done-card {
+      background: var(--surface);
+      border: 2px solid var(--ok);
+      border-radius: var(--radius);
+      padding: 28px 18px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    /* Quick cheat-sheet table toggle */
+    .sheet-box {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .sheet-box summary {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .table-wrap {
+      margin-top: 10px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      background: #1B4F72;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 8px 9px;
+      white-space: nowrap;
+    }
+    [data-theme="dark"] th { background: #0C4A6E; }
+    td {
+      padding: 8px 9px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: var(--surface-alt); }
+    td:first-child { font-weight: 700; color: var(--primary); white-space: nowrap; }
+
+    .kbd-tip {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    @media (max-width: 700px) { .kbd-tip { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>⚡ Thẻ Nhớ Đặc Trưng – Nhóm A</h1>
+        <p>TEL1482 · 8 giao thức × 4 tiêu chí = 32 thẻ</p>
+      </div>
+      <div class="top-actions">
+        <a href="index.html" class="icon-btn" title="Quay lại trang ôn tập chính">🏠</a>
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Đổi sáng/tối">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Progress -->
+    <div class="progress-card">
+      <div class="prog-top">
+        <span>Tiến độ thuộc 32 thẻ</span>
+        <div class="prog-stats">
+          <span class="st-ok" id="statOk">✓ 0</span>
+          <span class="st-bad" id="statBad">↻ 0</span>
+          <span id="statPct">0%</span>
+        </div>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-card">
+      <div class="pill-row" id="groupPills">
+        <button type="button" class="pill active" data-filter="ALL">Tất cả (32)</button>
+        <button type="button" class="pill" data-filter="MISS">Chưa thuộc</button>
+        <button type="button" class="pill" data-filter="A1">A1: RFID/NFC</button>
+        <button type="button" class="pill" data-filter="A2">A2: LoRa/Sigfox</button>
+        <button type="button" class="pill" data-filter="A3">A3: BLE/ZigBee</button>
+        <button type="button" class="pill" data-filter="A4">A4: Z-Wave/6LoWPAN</button>
+      </div>
+
+      <div class="pill-row" id="critPills">
+        <button type="button" class="pill active" data-crit="ALL">Mọi tiêu chí</button>
+        <button type="button" class="pill" data-crit="Chuẩn hóa">Chuẩn hóa</button>
+        <button type="button" class="pill" data-crit="Tần số">Tần số</button>
+        <button type="button" class="pill" data-crit="Khoảng cách">Khoảng cách</button>
+        <button type="button" class="pill" data-crit="Tốc độ truyền">Tốc độ truyền</button>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="mode-seg" role="tablist">
+          <button type="button" class="seg-btn active" data-mode="flash" role="tab">🗂️ Lật thẻ</button>
+          <button type="button" class="seg-btn" data-mode="quiz" role="tab">✍️ Gõ nhớ</button>
+        </div>
+        <div class="mini-ctrl">
+          <button type="button" class="btn" id="shuffleBtn">🔀 Trộn</button>
+          <button type="button" class="btn" id="resetBtn">↺ Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flashcard Mode -->
+    <section id="flashView">
+      <div class="stage" id="cardStage">
+        <div class="card" id="flashcard" tabindex="0" role="button" aria-label="Chạm để lật thẻ">
+          <div class="face face-front">
+            <div class="card-badges">
+              <span class="badge" id="fGroup">A1</span>
+              <span class="badge badge-crit" id="fCrit">Chuẩn hóa</span>
+              <span class="badge" id="fStatus" hidden></span>
+            </div>
+            <h2 class="proto-name" id="fProto">RFID</h2>
+            <p class="q-text" id="fQuestion">Chuẩn hóa của RFID gồm những tổ chức / tiêu chuẩn nào?</p>
+            <span class="tap-hint">Chạm vào thẻ để xem đáp án · Vuốt trái/phải đổi thẻ</span>
+          </div>
+          <div class="face face-back">
+            <div class="card-badges">
+              <span class="badge" id="bProto">RFID</span>
+              <span class="badge badge-crit" id="bCrit">Chuẩn hóa</span>
+            </div>
+            <p class="ans-main" id="bAnswer"></p>
+            <p class="ans-tip" id="bTip"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button type="button" class="btn" id="prevBtn">← Trước</button>
+        <button type="button" class="btn btn-primary" id="flipBtn">🔄 Lật thẻ</button>
+        <button type="button" class="btn" id="nextBtn">Sau →</button>
+      </div>
+
+      <div class="rate-row">
+        <button type="button" class="rate-btn rate-bad" id="markBadBtn">✗ Chưa thuộc (ôn lại)</button>
+        <button type="button" class="rate-btn rate-ok" id="markOkBtn">✓ Thuộc rồi!</button>
+      </div>
+      <p class="counter-line" id="counterLine">Thẻ 1 / 32</p>
+      <p class="kbd-tip">Phím tắt: <strong>Space</strong> lật thẻ · <strong>← / →</strong> chuyển thẻ · <strong>1</strong> chưa thuộc · <strong>2</strong> thuộc rồi</p>
+    </section>
+
+    <!-- Quiz Typing Mode -->
+    <section id="quizView" hidden>
+      <div class="quiz-card">
+        <div class="card-badges">
+          <span class="badge" id="qGroup">A1</span>
+          <span class="badge badge-crit" id="qCrit">Chuẩn hóa</span>
+        </div>
+        <h2 class="proto-name" id="qProto">RFID</h2>
+        <p class="q-text" id="qQuestion"></p>
+
+        <input type="text" id="quizInput" class="quiz-input" placeholder="Gõ câu trả lời của bạn (không cần đúng từng chữ)..." autocomplete="off">
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-primary" id="quizCheckBtn">👁️ So đáp án</button>
+          <button type="button" class="btn" id="quizSkipBtn">Bỏ qua →</button>
+        </div>
+
+        <div class="quiz-reveal" id="quizReveal" hidden>
+          <strong>Đáp án chuẩn:</strong>
+          <div class="rev-ans" id="revAns"></div>
+          <div class="rev-tip" id="revTip"></div>
+          <div class="rate-row" style="margin-top:12px;">
+            <button type="button" class="rate-btn rate-bad" id="qMarkBad">✗ Mình sai / quên</button>
+            <button type="button" class="rate-btn rate-ok" id="qMarkOk">✓ Mình trả lời đúng</button>
+          </div>
+        </div>
+      </div>
+      <p class="counter-line" id="quizCounter">Thẻ 1 / 32</p>
+    </section>
+
+    <!-- Empty / Completed -->
+    <div class="done-card" id="doneCard" hidden>
+      <h2 style="margin:0 0 8px;color:var(--ok);">🎉 Bạn đã thuộc hết bộ thẻ này!</h2>
+      <p style="margin:0 0 14px;color:var(--muted);">Chuyển sang bộ lọc "Tất cả (32)" hoặc bấm Reset để ôn lại từ đầu.</p>
+      <button type="button" class="btn btn-primary" id="showAllBtn">Xem tất cả 32 thẻ</button>
+    </div>
+
+    <!-- Cheat-sheet -->
+    <details class="sheet-box">
+      <summary>📋 Bảng tổng hợp nhanh 8 giao thức (tra cứu khi cần)</summary>
+      <div class="table-wrap">
+        <table id="cheatTable">
+          <thead>
+            <tr>
+              <th>Giao thức</th>
+              <th>Chuẩn hóa</th>
+              <th>Tần số</th>
+              <th>Khoảng cách</th>
+              <th>Tốc độ truyền</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </main>
+
+  <script>
+    const CARDS = [
+      // A1 - RFID
+      { id: "rfid-std", group: "A1", proto: "RFID", crit: "Chuẩn hóa",
+        q: "Chuẩn hóa của RFID gồm những tiêu chuẩn / tổ chức nào?",
+        a: "ISO/IEC 18000, EPCglobal (UHF)",
+        tip: "Mẹo: Nhớ 18000 đi với RFID, thêm EPCglobal cho băng UHF." },
+      { id: "rfid-freq", group: "A1", proto: "RFID", crit: "Tần số",
+        q: "Tần số hoạt động của RFID gồm những băng nào?",
+        a: "LF (125–134 kHz), HF (13,56 MHz), UHF (860–960 MHz)",
+        tip: "Đủ 3 băng: LF thấp (kHz), HF chung với NFC (13,56 MHz), UHF cao." },
+      { id: "rfid-dist", group: "A1", proto: "RFID", crit: "Khoảng cách",
+        q: "Khoảng cách hoạt động của RFID là bao nhiêu?",
+        a: "Vài cm (LF/HF) đến 10–15 m (UHF thụ động/chủ động)",
+        tip: "Ghi đủ cả LF/HF (vài cm) và UHF (10–15 m)." },
+      { id: "rfid-rate", group: "A1", proto: "RFID", crit: "Tốc độ truyền",
+        q: "Tốc độ truyền của RFID là bao nhiêu?",
+        a: "Vài kbps đến ~640 kbps (tùy băng tần và chuẩn)",
+        tip: "Đừng quên dải dưới 'vài kbps đến ~640 kbps'." },
+
+      // A1 - NFC
+      { id: "nfc-std", group: "A1", proto: "NFC", crit: "Chuẩn hóa",
+        q: "Chuẩn hóa của NFC gồm những tiêu chuẩn / tổ chức nào?",
+        a: "ISO/IEC 14443, ISO/IEC 18092, NFC Forum",
+        tip: "Nhớ cặp số 14443 & 18092 + tổ chức NFC Forum." },
+      { id: "nfc-freq", group: "A1", proto: "NFC", crit: "Tần số",
+        q: "Tần số hoạt động của NFC là bao nhiêu?",
+        a: "13,56 MHz (băng HF)",
+        tip: "Giống băng HF của RFID." },
+      { id: "nfc-dist", group: "A1", proto: "NFC", crit: "Khoảng cách",
+        q: "Khoảng cách hoạt động của NFC là bao nhiêu?",
+        a: "Rất gần: ≤ 4 cm (thường 1–4 cm)",
+        tip: "Chạm gần để thanh toán / quẹt thẻ bảo mật." },
+      { id: "nfc-rate", group: "A1", proto: "NFC", crit: "Tốc độ truyền",
+        q: "Tốc độ truyền của NFC gồm những mức nào?",
+        a: "106 kbps, 212 kbps, 424 kbps (tối đa ~848 kbps)",
+        tip: "Mẹo cực dễ: số sau GẤP ĐÔI số trước! 106 → 212 → 424 → 848." },
+
+      // A2 - LoRaWAN
+      { id: "lora-std", group: "A2", proto: "LoRaWAN", crit: "Chuẩn hóa",
+        q: "Chuẩn hóa của LoRaWAN do tổ chức nào quản lý (PHY của ai)?",
+        a: "LoRa Alliance (lớp vật lý LoRa độc quyền của Semtech)",
+        tip: "LoRaWAN = LoRa Alliance; chip/PHY LoRa = Semtech." },
+      { id: "lora-freq", group: "A2", proto: "LoRaWAN", crit: "Tần số",
+        q: "Tần số hoạt động của LoRaWAN là những băng nào?",
+        a: "ISM không cấp phép: 868 MHz (EU), 915 MHz (US), 433 / 920–923 MHz",
+        tip: "Nhớ thêm băng 433 và 920–923 MHz (Châu Á/Việt Nam)." },
+      { id: "lora-dist", group: "A2", proto: "LoRaWAN", crit: "Khoảng cách",
+        q: "Khoảng cách hoạt động của LoRaWAN (đô thị / vùng thoáng)?",
+        a: "~2–5 km (đô thị), ~10–15+ km (vùng thoáng)",
+        tip: "Ngắn hơn Sigfox (Sigfox là 3–10 / 30–50 km)." },
+      { id: "lora-rate", group: "A2", proto: "LoRaWAN", crit: "Tốc độ truyền",
+        q: "Tốc độ truyền của LoRaWAN là bao nhiêu?",
+        a: "~0,3 – 50 kbps (tùy SF và băng thông)",
+        tip: "Mẹo nhớ: 0,3 đến 50 kbps (nhanh hơn Sigfox rất nhiều)." },
+
+      // A2 - Sigfox
+      { id: "sig-std", group: "A2", proto: "Sigfox", crit: "Chuẩn hóa",
+        q: "Chuẩn hóa đầy đủ của Sigfox là gì?",
+        a: "Sigfox (UnaBiz) / ETSI (chuẩn UNB – LTN)",
+        tip: "Nhớ đúng chữ ETSI (không phải ESTU), UNB = Ultra Narrow Band." },
+      { id: "sig-freq", group: "A2", proto: "Sigfox", crit: "Tần số",
+        q: "Tần số hoạt động của Sigfox là những băng nào?",
+        a: "ISM không cấp phép: 868 MHz (EU), 902 MHz (US), 920 MHz",
+        tip: "Khác LoRaWAN ở US: Sigfox dùng 902 MHz (LoRaWAN là 915)." },
+      { id: "sig-dist", group: "A2", proto: "Sigfox", crit: "Khoảng cách",
+        q: "Khoảng cách hoạt động của Sigfox (đô thị / vùng thoáng)?",
+        a: "~3–10 km (đô thị), ~30–50 km (vùng thoáng)",
+        tip: "Xa nhất trong cả nhóm A: vùng thoáng tới 30–50 km." },
+      { id: "sig-rate", group: "A2", proto: "Sigfox", crit: "Tốc độ truyền",
+        q: "Tốc độ truyền của Sigfox là bao nhiêu?",
+        a: "100 bps (EU) hoặc 600 bps (US)",
+        tip: "CẨN THẬN ĐƠN VỊ: là bps (không phải kbps)!" },
+
+      // A3 - BLE
+      { id: "ble-std", group: "A3", proto: "BLE", crit: "Chuẩn hóa",
+        q: "Chuẩn hóa của BLE (Bluetooth Low Energy) là gì?",
+        a: "Bluetooth SIG (mở rộng từ IEEE 802.15.1)",
+        tip: "Nhớ cả tổ chức Bluetooth SIG và chuẩn IEEE 802.15.1." },
+      { id: "ble-freq", group: "A3", proto: "BLE", crit: "Tần số",
+        q: "Tần số hoạt động, số kênh và khoảng cách kênh của BLE?",
+        a: "2,4 GHz ISM (40 kênh, cách nhau 2 MHz)",
+        tip: "Mẹo: BLE 40 kênh × 2 MHz; ZigBee 16 kênh." },
+      { id: "ble-dist", group: "A3", proto: "BLE", crit: "Khoảng cách",
+        q: "Khoảng cách hoạt động của BLE (chuẩn & Coded PHY)?",
+        a: "~10–50 m (chuẩn 4.x/5.x); ~100+ m với BLE Coded PHY",
+        tip: "Bản chuẩn là 10–50 m (đừng nhầm 10–15 m)." },
+      { id: "ble-rate", group: "A3", proto: "BLE", crit: "Tốc độ truyền",
+        q: "Tốc độ truyền của BLE gồm những mức nào?",
+        a: "125 kbps (Coded), 1 Mbps (1M PHY), 2 Mbps (2M PHY)",
+        tip: "3 mức: 125 kbps → 1 Mbps → 2 Mbps." },
+
+      // A3 - ZigBee
+      { id: "zb-std", group: "A3", proto: "ZigBee", crit: "Chuẩn hóa",
+        q: "Chuẩn hóa của ZigBee do tổ chức nào và chạy trên IEEE nào?",
+        a: "Connectivity Standards Alliance (CSA), trên PHY/MAC IEEE 802.15.4",
+        tip: "CSA trên nền IEEE 802.15.4." },
+      { id: "zb-freq", group: "A3", proto: "ZigBee", crit: "Tần số",
+        q: "Tần số hoạt động của ZigBee (kèm số kênh)?",
+        a: "2,4 GHz ISM (16 kênh), 868 MHz (EU, 1 kênh), 915 MHz (US, 10 kênh)",
+        tip: "Nhớ băng US là 915 MHz (không phải 920)." },
+      { id: "zb-dist", group: "A3", proto: "ZigBee", crit: "Khoảng cách",
+        q: "Khoảng cách hoạt động của ZigBee là bao nhiêu?",
+        a: "~10–100 m mỗi chặng; mở rộng nhờ mạng lưới (Mesh)",
+        tip: "Mỗi chặng 10–100 m, nối mạng Mesh đi xa hơn." },
+      { id: "zb-rate", group: "A3", proto: "ZigBee", crit: "Tốc độ truyền",
+        q: "Tốc độ truyền của ZigBee ở 3 băng tần (2,4 GHz / 868 / 915)?",
+        a: "250 kbps (2,4 GHz), 20 kbps (868 MHz), 40 kbps (915 MHz)",
+        tip: "868 → 20 kbps; 915 → 40 kbps (gấp đôi); 2,4 GHz → 250 kbps." },
+
+      // A4 - Z-Wave
+      { id: "zw-std", group: "A4", proto: "Z-Wave", crit: "Chuẩn hóa",
+        q: "Chuẩn hóa của Z-Wave là tổ chức nào và mã ITU-T nào?",
+        a: "Z-Wave Alliance (ITU-T G.9959)",
+        tip: "Nhớ chữ 'G.' trong ITU-T G.9959." },
+      { id: "zw-freq", group: "A4", proto: "Z-Wave", crit: "Tần số",
+        q: "Tần số hoạt động của Z-Wave thuộc dải nào và giá trị?",
+        a: "Sub-GHz: ~868,42 MHz (EU), ~908,42 MHz (US), ~921,4 MHz",
+        tip: "Dải Sub-GHz, nhớ đuôi ,42 ở EU và US." },
+      { id: "zw-dist", group: "A4", proto: "Z-Wave", crit: "Khoảng cách",
+        q: "Khoảng cách hoạt động của Z-Wave (và tối đa mấy hop)?",
+        a: "~30–100 m (tối đa 4 hop trong mạng Mesh)",
+        tip: "Đừng nhầm 10–50 m của BLE! Z-Wave là 30–100 m, tối đa 4 hop." },
+      { id: "zw-rate", group: "A4", proto: "Z-Wave", crit: "Tốc độ truyền",
+        q: "Tốc độ truyền của Z-Wave gồm những mức nào?",
+        a: "9,6 kbps, 40 kbps, 100 kbps (Z-Wave Plus)",
+        tip: "Nhớ số lẻ 9,6 kbps (không phải 9,8), rồi 40 và 100 kbps." },
+
+      // A4 - 6LoWPAN
+      { id: "6l-std", group: "A4", proto: "6LoWPAN", crit: "Chuẩn hóa",
+        q: "Chuẩn hóa đầy đủ của 6LoWPAN (tổ chức, RFC, IEEE)?",
+        a: "IETF (RFC 4944, RFC 6282, RFC 6775) chạy trên IEEE 802.15.4",
+        tip: "Nhớ bộ 3 RFC: 4944 – 6282 – 6775 và IEEE 802.15.4 (không phải 902)." },
+      { id: "6l-freq", group: "A4", proto: "6LoWPAN", crit: "Tần số",
+        q: "Tần số hoạt động của 6LoWPAN phụ thuộc gì và là bao nhiêu?",
+        a: "Tùy lớp vật lý dưới: 2,4 GHz hoặc Sub-GHz 868/915 MHz",
+        tip: "Vì chạy trên IEEE 802.15.4 nên tần số giống ZigBee." },
+      { id: "6l-dist", group: "A4", proto: "6LoWPAN", crit: "Khoảng cách",
+        q: "Khoảng cách hoạt động của 6LoWPAN và giao thức định tuyến?",
+        a: "~10–100 m mỗi chặng (mở rộng qua định tuyến Mesh/RPL)",
+        tip: "Nhớ từ khóa RPL đi kèm Mesh." },
+      { id: "6l-rate", group: "A4", proto: "6LoWPAN", crit: "Tốc độ truyền",
+        q: "Tốc độ truyền của 6LoWPAN và lý do tốc độ thực tế giảm?",
+        a: "Tối đa 250 kbps ở 2,4 GHz (giảm thực tế do nén/phân mảnh IPv6)",
+        tip: "Nhớ cả 2 ý: nén VÀ phân mảnh tiêu đề IPv6." },
+    ];
+
+    const KEY = "tel1482_partA_fc_v1";
+    let store = {};
+    try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch {}
+    if (!store.status) store.status = {};
+    if (!store.theme) store.theme = "light";
+
+    let filterGroup = "ALL";
+    let filterCrit = "ALL";
+    let mode = "flash";
+    let deck = [...CARDS];
+    let idx = 0;
+    let flipped = false;
+
+    const $ = (id) => document.getElementById(id);
+
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {}
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", store.theme);
+      $("themeBtn").textContent = store.theme === "dark" ? "☀️" : "🌙";
+    }
+
+    function updateProgress() {
+      const total = CARDS.length;
+      const ok = CARDS.filter((c) => store.status[c.id] === "ok").length;
+      const bad = CARDS.filter((c) => store.status[c.id] === "bad").length;
+      const pct = Math.round((ok / total) * 100);
+      $("statOk").textContent = `✓ ${ok}`;
+      $("statBad").textContent = `↻ ${bad}`;
+      $("statPct").textContent = `${pct}%`;
+      $("progFill").style.width = `${pct}%`;
+    }
+
+    function buildDeck(shuffle = false) {
+      let list = CARDS.filter((c) => {
+        if (filterGroup === "MISS" && store.status[c.id] === "ok") return false;
+        if (filterGroup !== "ALL" && filterGroup !== "MISS" && c.group !== filterGroup) return false;
+        if (filterCrit !== "ALL" && c.crit !== filterCrit) return false;
+        return true;
+      });
+      if (shuffle) list = [...list].sort(() => Math.random() - 0.5);
+      deck = list;
+      idx = 0;
+      flipped = false;
+      render();
+    }
+
+    function render() {
+      updateProgress();
+      const empty = deck.length === 0;
+      $("doneCard").hidden = !empty;
+      $("flashView").hidden = empty || mode !== "flash";
+      $("quizView").hidden = empty || mode !== "quiz";
+      if (empty) return;
+
+      if (idx < 0) idx = deck.length - 1;
+      if (idx >= deck.length) idx = 0;
+      const c = deck[idx];
+      const st = store.status[c.id];
+
+      // Flashcard view
+      $("flashcard").classList.toggle("flipped", flipped);
+      $("fGroup").textContent = c.group;
+      $("fCrit").textContent = c.crit;
+      $("fProto").textContent = c.proto;
+      $("fQuestion").textContent = c.q;
+      $("bProto").textContent = c.proto;
+      $("bCrit").textContent = c.crit;
+      $("bAnswer").textContent = c.a;
+      $("bTip").textContent = c.tip;
+
+      const fs = $("fStatus");
+      if (st === "ok") {
+        fs.hidden = false; fs.textContent = "✓ Đã thuộc"; fs.className = "badge badge-ok";
+      } else if (st === "bad") {
+        fs.hidden = false; fs.textContent = "↻ Cần ôn"; fs.className = "badge badge-bad";
+      } else {
+        fs.hidden = true;
+      }
+      $("counterLine").textContent = `Thẻ ${idx + 1} / ${deck.length}`;
+
+      // Quiz view
+      $("qGroup").textContent = c.group;
+      $("qCrit").textContent = c.crit;
+      $("qProto").textContent = c.proto;
+      $("qQuestion").textContent = c.q;
+      $("revAns").textContent = c.a;
+      $("revTip").textContent = c.tip;
+      $("quizCounter").textContent = `Thẻ ${idx + 1} / ${deck.length}`;
+    }
+
+    function mark(val) {
+      if (deck.length === 0) return;
+      const c = deck[idx];
+      store.status[c.id] = val;
+      save();
+      if (filterGroup === "MISS" && val === "ok") {
+        deck.splice(idx, 1);
+      } else {
+        idx += 1;
+      }
+      flipped = false;
+      $("quizInput").value = "";
+      $("quizReveal").hidden = true;
+      render();
+    }
+
+    function buildCheatTable() {
+      const protos = ["RFID", "NFC", "LoRaWAN", "Sigfox", "BLE", "ZigBee", "Z-Wave", "6LoWPAN"];
+      const tbody = document.querySelector("#cheatTable tbody");
+      tbody.innerHTML = protos.map((p) => {
+        const get = (cr) => (CARDS.find((c) => c.proto === p && c.crit === cr) || {}).a || "";
+        return `<tr>
+          <td>${p}</td>
+          <td>${get("Chuẩn hóa")}</td>
+          <td>${get("Tần số")}</td>
+          <td>${get("Khoảng cách")}</td>
+          <td>${get("Tốc độ truyền")}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    // Events
+    $("themeBtn").addEventListener("click", () => {
+      store.theme = store.theme === "dark" ? "light" : "dark";
+      save(); applyTheme();
+    });
+
+    $("groupPills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      filterGroup = btn.dataset.filter;
+      $("groupPills").querySelectorAll(".pill").forEach((b) => b.classList.toggle("active", b === btn));
+      buildDeck(false);
+    });
+
+    $("critPills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      filterCrit = btn.dataset.crit;
+      $("critPills").querySelectorAll(".pill").forEach((b) => b.classList.toggle("active", b === btn));
+      buildDeck(false);
+    });
+
+    document.querySelectorAll(".seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mode = btn.dataset.mode;
+        document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        $("quizReveal").hidden = true;
+        render();
+      });
+    });
+
+    $("shuffleBtn").addEventListener("click", () => buildDeck(true));
+    $("resetBtn").addEventListener("click", () => {
+      store.status = {};
+      save();
+      buildDeck(false);
+    });
+    $("showAllBtn").addEventListener("click", () => {
+      filterGroup = "ALL";
+      filterCrit = "ALL";
+      $("groupPills").querySelectorAll(".pill").forEach((b) => b.classList.toggle("active", b.dataset.filter === "ALL"));
+      $("critPills").querySelectorAll(".pill").forEach((b) => b.classList.toggle("active", b.dataset.crit === "ALL"));
+      buildDeck(false);
+    });
+
+    $("flashcard").addEventListener("click", () => { flipped = !flipped; render(); });
+    $("flipBtn").addEventListener("click", () => { flipped = !flipped; render(); });
+    $("prevBtn").addEventListener("click", () => { idx -= 1; flipped = false; render(); });
+    $("nextBtn").addEventListener("click", () => { idx += 1; flipped = false; render(); });
+    $("markBadBtn").addEventListener("click", () => mark("bad"));
+    $("markOkBtn").addEventListener("click", () => mark("ok"));
+
+    // Quiz
+    $("quizCheckBtn").addEventListener("click", () => { $("quizReveal").hidden = false; });
+    $("quizInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") $("quizReveal").hidden = false;
+    });
+    $("quizSkipBtn").addEventListener("click", () => {
+      idx += 1;
+      $("quizInput").value = "";
+      $("quizReveal").hidden = true;
+      render();
+    });
+    $("qMarkBad").addEventListener("click", () => mark("bad"));
+    $("qMarkOk").addEventListener("click", () => mark("ok"));
+
+    // Touch swipe on flashcard
+    let sx = 0, sy = 0;
+    $("cardStage").addEventListener("touchstart", (e) => {
+      sx = e.changedTouches[0].screenX;
+      sy = e.changedTouches[0].screenY;
+    }, { passive: true });
+    $("cardStage").addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - sx;
+      const dy = e.changedTouches[0].screenY - sy;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) {
+        idx += dx < 0 ? 1 : -1;
+        flipped = false;
+        render();
+      }
+    }, { passive: true });
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (mode !== "flash" || e.target.matches("input, textarea, select")) return;
+      if (e.code === "Space") { e.preventDefault(); flipped = !flipped; render(); }
+      else if (e.key === "ArrowRight") { idx += 1; flipped = false; render(); }
+      else if (e.key === "ArrowLeft") { idx -= 1; flipped = false; render(); }
+      else if (e.key === "1") mark("bad");
+      else if (e.key === "2") mark("ok");
+    });
+
+    // Init
+    applyTheme();
+    buildCheatTable();
+    buildDeck(false);
+  </script>
+</body>
+</html>
