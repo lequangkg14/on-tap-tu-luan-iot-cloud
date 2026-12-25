@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#1B4F72">
-  <title>Thẻ Nhớ Đặc Trưng Giao Thức IoT – TEL1482 (Nhóm A)</title>
+  <title>Thẻ Nhớ Đặc Trưng – TEL1482 &amp; Điện Toán Đám Mây</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -72,13 +72,18 @@
     }
 
     .topbar-inner {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
+    }
+
+    .topbar-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
+
+    .brand { min-width: 0; }
 
     .brand h1 {
       margin: 0;
@@ -92,6 +97,9 @@
       margin: 2px 0 0;
       font-size: 12px;
       color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
@@ -112,8 +120,44 @@
       padding: 0 10px;
     }
 
+    /* Subject segmented switcher */
+    .subj-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 12px;
+      margin-top: 9px;
+    }
+
+    .subj-btn {
+      min-height: 38px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 5px 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .subj-btn.active {
+      background: #1B4F72;
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(27, 79, 114, 0.25);
+    }
+    [data-theme="dark"] .subj-btn.active {
+      background: #0284C7;
+      color: #FFFFFF;
+    }
+
     .wrap {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
       padding: 14px 14px calc(32px + env(safe-area-inset-bottom));
     }
@@ -134,6 +178,7 @@
       font-size: 13px;
       font-weight: 700;
       margin-bottom: 6px;
+      gap: 8px;
     }
 
     .prog-stats {
@@ -141,6 +186,7 @@
       gap: 10px;
       font-size: 12px;
       font-weight: 700;
+      flex-shrink: 0;
     }
     .st-ok { color: var(--ok); }
     .st-bad { color: var(--bad); }
@@ -221,7 +267,7 @@
       padding: 3px;
       border-radius: 10px;
       flex: 1;
-      min-width: 190px;
+      min-width: 185px;
     }
 
     .seg-btn {
@@ -281,9 +327,9 @@
     .card {
       position: relative;
       width: 100%;
-      min-height: 280px;
+      min-height: 320px;
       transform-style: preserve-3d;
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
     }
 
@@ -298,12 +344,13 @@
       border: 2px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 22px 20px;
+      padding: 20px 18px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
+      overflow-y: auto;
     }
 
     .face-back {
@@ -316,13 +363,14 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      flex-shrink: 0;
     }
 
     .badge {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: var(--primary-soft);
       color: var(--primary);
@@ -336,42 +384,49 @@
 
     .proto-name {
       margin: 0 0 8px;
-      font-size: 28px;
+      font-size: 24px;
       font-weight: 800;
       color: var(--primary);
-      letter-spacing: -0.3px;
+      letter-spacing: -0.2px;
+      line-height: 1.25;
     }
 
     .q-text {
       margin: 0;
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 600;
       color: var(--text);
-      line-height: 1.4;
+      line-height: 1.42;
     }
 
     .tap-hint {
-      margin-top: 18px;
-      font-size: 12.5px;
+      margin-top: 16px;
+      font-size: 12px;
       color: var(--muted);
     }
 
     .ans-main {
       margin: 0 0 10px;
-      font-size: 21px;
-      font-weight: 800;
+      font-size: 18px;
+      font-weight: 700;
       color: var(--text);
-      line-height: 1.4;
+      line-height: 1.45;
+    }
+
+    .ans-main.compact {
+      font-size: 15.5px;
+      text-align: left;
+      width: 100%;
     }
 
     .ans-tip {
       margin: 0;
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--muted);
       background: var(--surface-alt);
       padding: 8px 12px;
       border-radius: 10px;
-      max-width: 95%;
+      max-width: 100%;
     }
 
     /* Controls */
@@ -460,9 +515,10 @@
     }
 
     .quiz-reveal .rev-ans {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--text);
+      line-height: 1.45;
     }
 
     .quiz-reveal .rev-tip {
@@ -525,7 +581,7 @@
       vertical-align: top;
     }
     tr:nth-child(even) td { background: var(--surface-alt); }
-    td:first-child { font-weight: 700; color: var(--primary); white-space: nowrap; }
+    td:first-child { font-weight: 700; color: var(--primary); }
 
     .kbd-tip {
       text-align: center;
@@ -534,18 +590,29 @@
       margin-top: 10px;
     }
     @media (max-width: 700px) { .kbd-tip { display: none; } }
+    @media (min-width: 600px) {
+      .card { min-height: 300px; }
+      .proto-name { font-size: 27px; }
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <h1>⚡ Thẻ Nhớ Đặc Trưng – Nhóm A</h1>
-        <p>TEL1482 · 8 giao thức × 4 tiêu chí = 32 thẻ</p>
+      <div class="topbar-row">
+        <div class="brand">
+          <h1>⚡ Thẻ Nhớ Đặc Trưng – 2 Môn</h1>
+          <p id="subInfo">TEL1482 · 67 thẻ chi tiết</p>
+        </div>
+        <div class="top-actions">
+          <a href="index.html" class="icon-btn" title="Quay lại trang ôn tập chính">🏠</a>
+          <button type="button" class="icon-btn" id="themeBtn" aria-label="Đổi sáng/tối">🌙</button>
+        </div>
       </div>
-      <div class="top-actions">
-        <a href="index.html" class="icon-btn" title="Quay lại trang ôn tập chính">🏠</a>
-        <button type="button" class="icon-btn" id="themeBtn" aria-label="Đổi sáng/tối">🌙</button>
+
+      <div class="subj-switch" role="tablist" aria-label="Chọn môn học">
+        <button type="button" class="subj-btn active" data-subj="tel1482" role="tab">TEL1482 (67 thẻ)</button>
+        <button type="button" class="subj-btn" data-subj="cloud" role="tab">Điện toán đám mây (26 thẻ)</button>
       </div>
     </div>
   </header>
@@ -554,7 +621,7 @@
     <!-- Progress -->
     <div class="progress-card">
       <div class="prog-top">
-        <span>Tiến độ thuộc 32 thẻ</span>
+        <span id="progLabel">Tiến độ TEL1482</span>
         <div class="prog-stats">
           <span class="st-ok" id="statOk">✓ 0</span>
           <span class="st-bad" id="statBad">↻ 0</span>
@@ -566,14 +633,7 @@
 
     <!-- Filters -->
     <div class="filter-card">
-      <div class="pill-row" id="groupPills">
-        <button type="button" class="pill active" data-filter="ALL">Tất cả (32)</button>
-        <button type="button" class="pill" data-filter="MISS">Chưa thuộc</button>
-        <button type="button" class="pill" data-filter="A1">A1: RFID/NFC</button>
-        <button type="button" class="pill" data-filter="A2">A2: LoRa/Sigfox</button>
-        <button type="button" class="pill" data-filter="A3">A3: BLE/ZigBee</button>
-        <button type="button" class="pill" data-filter="A4">A4: Z-Wave/6LoWPAN</button>
-      </div>
+      <div class="pill-row" id="groupPills"></div>
 
       <div class="pill-row" id="critPills">
         <button type="button" class="pill active" data-crit="ALL">Mọi tiêu chí</button>
@@ -590,7 +650,7 @@
         </div>
         <div class="mini-ctrl">
           <button type="button" class="btn" id="shuffleBtn">🔀 Trộn</button>
-          <button type="button" class="btn" id="resetBtn">↺ Reset</button>
+          <button type="button" class="btn" id="resetBtn">↺ Reset môn</button>
         </div>
       </div>
     </div>
@@ -606,7 +666,7 @@
               <span class="badge" id="fStatus" hidden></span>
             </div>
             <h2 class="proto-name" id="fProto">RFID</h2>
-            <p class="q-text" id="fQuestion">Chuẩn hóa của RFID gồm những tổ chức / tiêu chuẩn nào?</p>
+            <p class="q-text" id="fQuestion"></p>
             <span class="tap-hint">Chạm vào thẻ để xem đáp án · Vuốt trái/phải đổi thẻ</span>
           </div>
           <div class="face face-back">
@@ -630,7 +690,7 @@
         <button type="button" class="rate-btn rate-bad" id="markBadBtn">✗ Chưa thuộc (ôn lại)</button>
         <button type="button" class="rate-btn rate-ok" id="markOkBtn">✓ Thuộc rồi!</button>
       </div>
-      <p class="counter-line" id="counterLine">Thẻ 1 / 32</p>
+      <p class="counter-line" id="counterLine">Thẻ 1 / 67</p>
       <p class="kbd-tip">Phím tắt: <strong>Space</strong> lật thẻ · <strong>← / →</strong> chuyển thẻ · <strong>1</strong> chưa thuộc · <strong>2</strong> thuộc rồi</p>
     </section>
 
@@ -644,7 +704,7 @@
         <h2 class="proto-name" id="qProto">RFID</h2>
         <p class="q-text" id="qQuestion"></p>
 
-        <input type="text" id="quizInput" class="quiz-input" placeholder="Gõ câu trả lời của bạn (không cần đúng từng chữ)..." autocomplete="off">
+        <input type="text" id="quizInput" class="quiz-input" placeholder="Gõ ý chính bạn nhớ (không cần đúng từng chữ)..." autocomplete="off">
         <div class="quiz-actions">
           <button type="button" class="btn btn-primary" id="quizCheckBtn">👁️ So đáp án</button>
           <button type="button" class="btn" id="quizSkipBtn">Bỏ qua →</button>
@@ -660,197 +720,59 @@
           </div>
         </div>
       </div>
-      <p class="counter-line" id="quizCounter">Thẻ 1 / 32</p>
+      <p class="counter-line" id="quizCounter">Thẻ 1 / 67</p>
     </section>
 
     <!-- Empty / Completed -->
     <div class="done-card" id="doneCard" hidden>
       <h2 style="margin:0 0 8px;color:var(--ok);">🎉 Bạn đã thuộc hết bộ thẻ này!</h2>
-      <p style="margin:0 0 14px;color:var(--muted);">Chuyển sang bộ lọc "Tất cả (32)" hoặc bấm Reset để ôn lại từ đầu.</p>
-      <button type="button" class="btn btn-primary" id="showAllBtn">Xem tất cả 32 thẻ</button>
+      <p style="margin:0 0 14px;color:var(--muted);">Chuyển sang bộ lọc "Tất cả" hoặc bấm Reset môn để ôn lại từ đầu.</p>
+      <button type="button" class="btn btn-primary" id="showAllBtn">Xem tất cả thẻ môn này</button>
     </div>
 
     <!-- Cheat-sheet -->
     <details class="sheet-box">
-      <summary>📋 Bảng tổng hợp nhanh 8 giao thức (tra cứu khi cần)</summary>
+      <summary id="sheetSummary">📋 Bảng tra cứu nhanh (mở khi cần)</summary>
       <div class="table-wrap">
         <table id="cheatTable">
-          <thead>
-            <tr>
-              <th>Giao thức</th>
-              <th>Chuẩn hóa</th>
-              <th>Tần số</th>
-              <th>Khoảng cách</th>
-              <th>Tốc độ truyền</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
+          <thead id="cheatHead"></thead>
+          <tbody id="cheatBody"></tbody>
         </table>
       </div>
     </details>
   </main>
 
+  <script src="flashcards-data.js"></script>
   <script>
-    const CARDS = [
-      // A1 - RFID
-      { id: "rfid-std", group: "A1", proto: "RFID", crit: "Chuẩn hóa",
-        q: "Chuẩn hóa của RFID gồm những tiêu chuẩn / tổ chức nào?",
-        a: "ISO/IEC 18000, EPCglobal (UHF)",
-        tip: "Mẹo: Nhớ 18000 đi với RFID, thêm EPCglobal cho băng UHF." },
-      { id: "rfid-freq", group: "A1", proto: "RFID", crit: "Tần số",
-        q: "Tần số hoạt động của RFID gồm những băng nào?",
-        a: "LF (125–134 kHz), HF (13,56 MHz), UHF (860–960 MHz)",
-        tip: "Đủ 3 băng: LF thấp (kHz), HF chung với NFC (13,56 MHz), UHF cao." },
-      { id: "rfid-dist", group: "A1", proto: "RFID", crit: "Khoảng cách",
-        q: "Khoảng cách hoạt động của RFID là bao nhiêu?",
-        a: "Vài cm (LF/HF) đến 10–15 m (UHF thụ động/chủ động)",
-        tip: "Ghi đủ cả LF/HF (vài cm) và UHF (10–15 m)." },
-      { id: "rfid-rate", group: "A1", proto: "RFID", crit: "Tốc độ truyền",
-        q: "Tốc độ truyền của RFID là bao nhiêu?",
-        a: "Vài kbps đến ~640 kbps (tùy băng tần và chuẩn)",
-        tip: "Đừng quên dải dưới 'vài kbps đến ~640 kbps'." },
+    const OLD_KEY = "tel1482_partA_fc_v1";
+    const KEY = "tel1482_cloud_full_fc_v2";
 
-      // A1 - NFC
-      { id: "nfc-std", group: "A1", proto: "NFC", crit: "Chuẩn hóa",
-        q: "Chuẩn hóa của NFC gồm những tiêu chuẩn / tổ chức nào?",
-        a: "ISO/IEC 14443, ISO/IEC 18092, NFC Forum",
-        tip: "Nhớ cặp số 14443 & 18092 + tổ chức NFC Forum." },
-      { id: "nfc-freq", group: "A1", proto: "NFC", crit: "Tần số",
-        q: "Tần số hoạt động của NFC là bao nhiêu?",
-        a: "13,56 MHz (băng HF)",
-        tip: "Giống băng HF của RFID." },
-      { id: "nfc-dist", group: "A1", proto: "NFC", crit: "Khoảng cách",
-        q: "Khoảng cách hoạt động của NFC là bao nhiêu?",
-        a: "Rất gần: ≤ 4 cm (thường 1–4 cm)",
-        tip: "Chạm gần để thanh toán / quẹt thẻ bảo mật." },
-      { id: "nfc-rate", group: "A1", proto: "NFC", crit: "Tốc độ truyền",
-        q: "Tốc độ truyền của NFC gồm những mức nào?",
-        a: "106 kbps, 212 kbps, 424 kbps (tối đa ~848 kbps)",
-        tip: "Mẹo cực dễ: số sau GẤP ĐÔI số trước! 106 → 212 → 424 → 848." },
-
-      // A2 - LoRaWAN
-      { id: "lora-std", group: "A2", proto: "LoRaWAN", crit: "Chuẩn hóa",
-        q: "Chuẩn hóa của LoRaWAN do tổ chức nào quản lý (PHY của ai)?",
-        a: "LoRa Alliance (lớp vật lý LoRa độc quyền của Semtech)",
-        tip: "LoRaWAN = LoRa Alliance; chip/PHY LoRa = Semtech." },
-      { id: "lora-freq", group: "A2", proto: "LoRaWAN", crit: "Tần số",
-        q: "Tần số hoạt động của LoRaWAN là những băng nào?",
-        a: "ISM không cấp phép: 868 MHz (EU), 915 MHz (US), 433 / 920–923 MHz",
-        tip: "Nhớ thêm băng 433 và 920–923 MHz (Châu Á/Việt Nam)." },
-      { id: "lora-dist", group: "A2", proto: "LoRaWAN", crit: "Khoảng cách",
-        q: "Khoảng cách hoạt động của LoRaWAN (đô thị / vùng thoáng)?",
-        a: "~2–5 km (đô thị), ~10–15+ km (vùng thoáng)",
-        tip: "Ngắn hơn Sigfox (Sigfox là 3–10 / 30–50 km)." },
-      { id: "lora-rate", group: "A2", proto: "LoRaWAN", crit: "Tốc độ truyền",
-        q: "Tốc độ truyền của LoRaWAN là bao nhiêu?",
-        a: "~0,3 – 50 kbps (tùy SF và băng thông)",
-        tip: "Mẹo nhớ: 0,3 đến 50 kbps (nhanh hơn Sigfox rất nhiều)." },
-
-      // A2 - Sigfox
-      { id: "sig-std", group: "A2", proto: "Sigfox", crit: "Chuẩn hóa",
-        q: "Chuẩn hóa đầy đủ của Sigfox là gì?",
-        a: "Sigfox (UnaBiz) / ETSI (chuẩn UNB – LTN)",
-        tip: "Nhớ đúng chữ ETSI (không phải ESTU), UNB = Ultra Narrow Band." },
-      { id: "sig-freq", group: "A2", proto: "Sigfox", crit: "Tần số",
-        q: "Tần số hoạt động của Sigfox là những băng nào?",
-        a: "ISM không cấp phép: 868 MHz (EU), 902 MHz (US), 920 MHz",
-        tip: "Khác LoRaWAN ở US: Sigfox dùng 902 MHz (LoRaWAN là 915)." },
-      { id: "sig-dist", group: "A2", proto: "Sigfox", crit: "Khoảng cách",
-        q: "Khoảng cách hoạt động của Sigfox (đô thị / vùng thoáng)?",
-        a: "~3–10 km (đô thị), ~30–50 km (vùng thoáng)",
-        tip: "Xa nhất trong cả nhóm A: vùng thoáng tới 30–50 km." },
-      { id: "sig-rate", group: "A2", proto: "Sigfox", crit: "Tốc độ truyền",
-        q: "Tốc độ truyền của Sigfox là bao nhiêu?",
-        a: "100 bps (EU) hoặc 600 bps (US)",
-        tip: "CẨN THẬN ĐƠN VỊ: là bps (không phải kbps)!" },
-
-      // A3 - BLE
-      { id: "ble-std", group: "A3", proto: "BLE", crit: "Chuẩn hóa",
-        q: "Chuẩn hóa của BLE (Bluetooth Low Energy) là gì?",
-        a: "Bluetooth SIG (mở rộng từ IEEE 802.15.1)",
-        tip: "Nhớ cả tổ chức Bluetooth SIG và chuẩn IEEE 802.15.1." },
-      { id: "ble-freq", group: "A3", proto: "BLE", crit: "Tần số",
-        q: "Tần số hoạt động, số kênh và khoảng cách kênh của BLE?",
-        a: "2,4 GHz ISM (40 kênh, cách nhau 2 MHz)",
-        tip: "Mẹo: BLE 40 kênh × 2 MHz; ZigBee 16 kênh." },
-      { id: "ble-dist", group: "A3", proto: "BLE", crit: "Khoảng cách",
-        q: "Khoảng cách hoạt động của BLE (chuẩn & Coded PHY)?",
-        a: "~10–50 m (chuẩn 4.x/5.x); ~100+ m với BLE Coded PHY",
-        tip: "Bản chuẩn là 10–50 m (đừng nhầm 10–15 m)." },
-      { id: "ble-rate", group: "A3", proto: "BLE", crit: "Tốc độ truyền",
-        q: "Tốc độ truyền của BLE gồm những mức nào?",
-        a: "125 kbps (Coded), 1 Mbps (1M PHY), 2 Mbps (2M PHY)",
-        tip: "3 mức: 125 kbps → 1 Mbps → 2 Mbps." },
-
-      // A3 - ZigBee
-      { id: "zb-std", group: "A3", proto: "ZigBee", crit: "Chuẩn hóa",
-        q: "Chuẩn hóa của ZigBee do tổ chức nào và chạy trên IEEE nào?",
-        a: "Connectivity Standards Alliance (CSA), trên PHY/MAC IEEE 802.15.4",
-        tip: "CSA trên nền IEEE 802.15.4." },
-      { id: "zb-freq", group: "A3", proto: "ZigBee", crit: "Tần số",
-        q: "Tần số hoạt động của ZigBee (kèm số kênh)?",
-        a: "2,4 GHz ISM (16 kênh), 868 MHz (EU, 1 kênh), 915 MHz (US, 10 kênh)",
-        tip: "Nhớ băng US là 915 MHz (không phải 920)." },
-      { id: "zb-dist", group: "A3", proto: "ZigBee", crit: "Khoảng cách",
-        q: "Khoảng cách hoạt động của ZigBee là bao nhiêu?",
-        a: "~10–100 m mỗi chặng; mở rộng nhờ mạng lưới (Mesh)",
-        tip: "Mỗi chặng 10–100 m, nối mạng Mesh đi xa hơn." },
-      { id: "zb-rate", group: "A3", proto: "ZigBee", crit: "Tốc độ truyền",
-        q: "Tốc độ truyền của ZigBee ở 3 băng tần (2,4 GHz / 868 / 915)?",
-        a: "250 kbps (2,4 GHz), 20 kbps (868 MHz), 40 kbps (915 MHz)",
-        tip: "868 → 20 kbps; 915 → 40 kbps (gấp đôi); 2,4 GHz → 250 kbps." },
-
-      // A4 - Z-Wave
-      { id: "zw-std", group: "A4", proto: "Z-Wave", crit: "Chuẩn hóa",
-        q: "Chuẩn hóa của Z-Wave là tổ chức nào và mã ITU-T nào?",
-        a: "Z-Wave Alliance (ITU-T G.9959)",
-        tip: "Nhớ chữ 'G.' trong ITU-T G.9959." },
-      { id: "zw-freq", group: "A4", proto: "Z-Wave", crit: "Tần số",
-        q: "Tần số hoạt động của Z-Wave thuộc dải nào và giá trị?",
-        a: "Sub-GHz: ~868,42 MHz (EU), ~908,42 MHz (US), ~921,4 MHz",
-        tip: "Dải Sub-GHz, nhớ đuôi ,42 ở EU và US." },
-      { id: "zw-dist", group: "A4", proto: "Z-Wave", crit: "Khoảng cách",
-        q: "Khoảng cách hoạt động của Z-Wave (và tối đa mấy hop)?",
-        a: "~30–100 m (tối đa 4 hop trong mạng Mesh)",
-        tip: "Đừng nhầm 10–50 m của BLE! Z-Wave là 30–100 m, tối đa 4 hop." },
-      { id: "zw-rate", group: "A4", proto: "Z-Wave", crit: "Tốc độ truyền",
-        q: "Tốc độ truyền của Z-Wave gồm những mức nào?",
-        a: "9,6 kbps, 40 kbps, 100 kbps (Z-Wave Plus)",
-        tip: "Nhớ số lẻ 9,6 kbps (không phải 9,8), rồi 40 và 100 kbps." },
-
-      // A4 - 6LoWPAN
-      { id: "6l-std", group: "A4", proto: "6LoWPAN", crit: "Chuẩn hóa",
-        q: "Chuẩn hóa đầy đủ của 6LoWPAN (tổ chức, RFC, IEEE)?",
-        a: "IETF (RFC 4944, RFC 6282, RFC 6775) chạy trên IEEE 802.15.4",
-        tip: "Nhớ bộ 3 RFC: 4944 – 6282 – 6775 và IEEE 802.15.4 (không phải 902)." },
-      { id: "6l-freq", group: "A4", proto: "6LoWPAN", crit: "Tần số",
-        q: "Tần số hoạt động của 6LoWPAN phụ thuộc gì và là bao nhiêu?",
-        a: "Tùy lớp vật lý dưới: 2,4 GHz hoặc Sub-GHz 868/915 MHz",
-        tip: "Vì chạy trên IEEE 802.15.4 nên tần số giống ZigBee." },
-      { id: "6l-dist", group: "A4", proto: "6LoWPAN", crit: "Khoảng cách",
-        q: "Khoảng cách hoạt động của 6LoWPAN và giao thức định tuyến?",
-        a: "~10–100 m mỗi chặng (mở rộng qua định tuyến Mesh/RPL)",
-        tip: "Nhớ từ khóa RPL đi kèm Mesh." },
-      { id: "6l-rate", group: "A4", proto: "6LoWPAN", crit: "Tốc độ truyền",
-        q: "Tốc độ truyền của 6LoWPAN và lý do tốc độ thực tế giảm?",
-        a: "Tối đa 250 kbps ở 2,4 GHz (giảm thực tế do nén/phân mảnh IPv6)",
-        tip: "Nhớ cả 2 ý: nén VÀ phân mảnh tiêu đề IPv6." },
-    ];
-
-    const KEY = "tel1482_partA_fc_v1";
     let store = {};
     try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch {}
-    if (!store.status) store.status = {};
+    if (!store.status) {
+      store.status = {};
+      // Migrate previous Part A progress seamlessly
+      try {
+        const old = JSON.parse(localStorage.getItem(OLD_KEY) || "{}");
+        if (old && old.status) store.status = { ...old.status };
+        if (old && old.theme && !store.theme) store.theme = old.theme;
+      } catch {}
+    }
     if (!store.theme) store.theme = "light";
+    if (!store.subject || !window.FULL_FLASHCARDS[store.subject]) store.subject = "tel1482";
 
     let filterGroup = "ALL";
     let filterCrit = "ALL";
     let mode = "flash";
-    let deck = [...CARDS];
+    let deck = [];
     let idx = 0;
     let flipped = false;
 
     const $ = (id) => document.getElementById(id);
+
+    function getSubj() {
+      return window.FULL_FLASHCARDS[store.subject];
+    }
 
     function save() {
       try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {}
@@ -861,11 +783,24 @@
       $("themeBtn").textContent = store.theme === "dark" ? "☀️" : "🌙";
     }
 
+    function renderGroupPills() {
+      const subj = getSubj();
+      $("groupPills").innerHTML = subj.groups.map((g) =>
+        `<button type="button" class="pill ${g.id === filterGroup ? "active" : ""}" data-filter="${g.id}">${g.label}</button>`
+      ).join("");
+      const showCrit = store.subject === "tel1482" && (filterGroup === "ALL" || filterGroup === "A");
+      $("critPills").hidden = !showCrit;
+      if (!showCrit) filterCrit = "ALL";
+    }
+
     function updateProgress() {
-      const total = CARDS.length;
-      const ok = CARDS.filter((c) => store.status[c.id] === "ok").length;
-      const bad = CARDS.filter((c) => store.status[c.id] === "bad").length;
-      const pct = Math.round((ok / total) * 100);
+      const cards = getSubj().cards;
+      const total = cards.length;
+      const ok = cards.filter((c) => store.status[c.id] === "ok").length;
+      const bad = cards.filter((c) => store.status[c.id] === "bad").length;
+      const pct = total ? Math.round((ok / total) * 100) : 0;
+      $("progLabel").textContent = `Tiến độ ${getSubj().shortName}`;
+      $("subInfo").textContent = `${getSubj().shortName} · ${total} thẻ chi tiết`;
       $("statOk").textContent = `✓ ${ok}`;
       $("statBad").textContent = `↻ ${bad}`;
       $("statPct").textContent = `${pct}%`;
@@ -873,7 +808,8 @@
     }
 
     function buildDeck(shuffle = false) {
-      let list = CARDS.filter((c) => {
+      const cards = getSubj().cards;
+      let list = cards.filter((c) => {
         if (filterGroup === "MISS" && store.status[c.id] === "ok") return false;
         if (filterGroup !== "ALL" && filterGroup !== "MISS" && c.group !== filterGroup) return false;
         if (filterCrit !== "ALL" && c.crit !== filterCrit) return false;
@@ -901,13 +837,16 @@
 
       // Flashcard view
       $("flashcard").classList.toggle("flipped", flipped);
-      $("fGroup").textContent = c.group;
+      $("fGroup").textContent = c.sub || c.group;
       $("fCrit").textContent = c.crit;
       $("fProto").textContent = c.proto;
       $("fQuestion").textContent = c.q;
-      $("bProto").textContent = c.proto;
+      $("bProto").textContent = `${c.sub || c.group} · ${c.proto}`;
       $("bCrit").textContent = c.crit;
-      $("bAnswer").textContent = c.a;
+
+      const ansEl = $("bAnswer");
+      ansEl.textContent = c.a;
+      ansEl.classList.toggle("compact", c.a.length > 110);
       $("bTip").textContent = c.tip;
 
       const fs = $("fStatus");
@@ -921,7 +860,7 @@
       $("counterLine").textContent = `Thẻ ${idx + 1} / ${deck.length}`;
 
       // Quiz view
-      $("qGroup").textContent = c.group;
+      $("qGroup").textContent = c.sub || c.group;
       $("qCrit").textContent = c.crit;
       $("qProto").textContent = c.proto;
       $("qQuestion").textContent = c.q;
@@ -947,18 +886,42 @@
     }
 
     function buildCheatTable() {
-      const protos = ["RFID", "NFC", "LoRaWAN", "Sigfox", "BLE", "ZigBee", "Z-Wave", "6LoWPAN"];
-      const tbody = document.querySelector("#cheatTable tbody");
-      tbody.innerHTML = protos.map((p) => {
-        const get = (cr) => (CARDS.find((c) => c.proto === p && c.crit === cr) || {}).a || "";
-        return `<tr>
-          <td>${p}</td>
-          <td>${get("Chuẩn hóa")}</td>
-          <td>${get("Tần số")}</td>
-          <td>${get("Khoảng cách")}</td>
-          <td>${get("Tốc độ truyền")}</td>
-        </tr>`;
-      }).join("");
+      const thead = $("cheatHead");
+      const tbody = $("cheatBody");
+      if (store.subject === "tel1482") {
+        $("sheetSummary").textContent = "📋 Bảng tra cứu nhanh 8 giao thức Nhóm A (TEL1482)";
+        thead.innerHTML = `<tr><th>Giao thức</th><th>Chuẩn hóa</th><th>Tần số</th><th>Khoảng cách</th><th>Tốc độ truyền</th></tr>`;
+        const cards = window.FULL_FLASHCARDS.tel1482.cards;
+        const protos = ["RFID", "NFC", "LoRaWAN", "Sigfox", "BLE", "ZigBee", "Z-Wave", "6LoWPAN"];
+        tbody.innerHTML = protos.map((p) => {
+          const get = (cr) => (cards.find((c) => c.proto === p && c.crit === cr) || {}).a || "";
+          return `<tr><td>${p}</td><td>${get("Chuẩn hóa")}</td><td>${get("Tần số")}</td><td>${get("Khoảng cách")}</td><td>${get("Tốc độ truyền")}</td></tr>`;
+        }).join("");
+      } else {
+        $("sheetSummary").textContent = "📋 Bảng tóm tắt nhanh 26 thẻ môn Điện toán đám mây";
+        thead.innerHTML = `<tr><th>Câu</th><th>Chủ đề</th><th>Nội dung cốt lõi</th></tr>`;
+        tbody.innerHTML = window.FULL_FLASHCARDS.cloud.cards.map((c) =>
+          `<tr><td>${c.sub}</td><td>${c.proto} (${c.crit})</td><td>${c.a}</td></tr>`
+        ).join("");
+      }
+    }
+
+    function switchSubject(subjId) {
+      store.subject = subjId;
+      filterGroup = "ALL";
+      filterCrit = "ALL";
+      save();
+      document.querySelectorAll(".subj-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.subj === subjId);
+      });
+      $("critPills").querySelectorAll(".pill").forEach((b) => {
+        b.classList.toggle("active", b.dataset.crit === "ALL");
+      });
+      $("quizInput").value = "";
+      $("quizReveal").hidden = true;
+      renderGroupPills();
+      buildCheatTable();
+      buildDeck(false);
     }
 
     // Events
@@ -967,11 +930,15 @@
       save(); applyTheme();
     });
 
+    document.querySelectorAll(".subj-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchSubject(btn.dataset.subj));
+    });
+
     $("groupPills").addEventListener("click", (e) => {
       const btn = e.target.closest(".pill");
       if (!btn) return;
       filterGroup = btn.dataset.filter;
-      $("groupPills").querySelectorAll(".pill").forEach((b) => b.classList.toggle("active", b === btn));
+      renderGroupPills();
       buildDeck(false);
     });
 
@@ -994,15 +961,14 @@
 
     $("shuffleBtn").addEventListener("click", () => buildDeck(true));
     $("resetBtn").addEventListener("click", () => {
-      store.status = {};
+      getSubj().cards.forEach((c) => { delete store.status[c.id]; });
       save();
       buildDeck(false);
     });
     $("showAllBtn").addEventListener("click", () => {
       filterGroup = "ALL";
       filterCrit = "ALL";
-      $("groupPills").querySelectorAll(".pill").forEach((b) => b.classList.toggle("active", b.dataset.filter === "ALL"));
-      $("critPills").querySelectorAll(".pill").forEach((b) => b.classList.toggle("active", b.dataset.crit === "ALL"));
+      renderGroupPills();
       buildDeck(false);
     });
 
@@ -1055,6 +1021,10 @@
 
     // Init
     applyTheme();
+    document.querySelectorAll(".subj-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.subj === store.subject);
+    });
+    renderGroupPills();
     buildCheatTable();
     buildDeck(false);
   </script>
